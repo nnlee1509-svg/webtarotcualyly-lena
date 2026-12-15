@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tueo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Pattaya&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       BẢNG MÀU THỦ CÔNG: MATCHA XANH LÁ + HỒNG PHẤN + KEM BƠ
+    ===================================================================== */
+    :root {
+      --page-outer: #fce8ec;
+      --matcha-bar: #b8c99a;
+      --matcha-pill: #9db277;
+      --matcha-deep: #5d7343;
+      --matcha-dark: #425330;
+      --blush-band: #fbe2e6;
+      --pink-title: #e98d9b;
+      --pink-pill: #ef99a6;
+      --cream-bg: #fffef8;
+      --butter-arch: #fcf4cb;
+      --ink: #47413d;
+      --ink-muted: #7a706a;
+      --gold-rim: #bfa167;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--ink);
+      background: var(--page-outer);
+      line-height: 1.6;
+    }
+
+    .site-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--cream-bg);
+      box-shadow: 0 0 40px rgba(145, 96, 105, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =====================================================================
+       THANH MENU XANH MATCHA + LOGO OVAL TREO GIỮA
+    ===================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--matcha-bar);
+      padding: 9px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 46px;
+    }
+
+    .top-left-nav, .top-right-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .top-right-nav { justify-content: flex-end; }
+
+    .nav-item {
+      background: none;
+      border: none;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 3px 5px;
+      border-radius: 999px;
+      transition: background 0.18s, color 0.18s;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.22); }
+    .nav-item.active { background: #ffffff; color: var(--matcha-deep); padding: 3px 10px; }
+
+    .brand-oval-center {
+      background: #fffef9;
+      border: 2px solid #e6a8b2;
+      box-shadow: 0 0 0 3px #fffef9, 0 4px 10px rgba(84, 72, 66, 0.14);
+      border-radius: 50%;
+      padding: 2px 24px 5px;
+      cursor: pointer;
+      transform: translateY(10px);
+      flex-shrink: 0;
+      text-align: center;
+    }
+    .brand-oval-text {
+      font-family: 'Pattaya', cursive;
+      font-size: 1.45rem;
+      color: #c98690;
+      line-height: 1.05;
+      display: block;
+    }
+
+    .corner-icons { display: flex; align-items: center; gap: 6px; margin-left: 4px; }
+    .icon-btn {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      background: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-size: 0.85rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .icon-btn:hover, .icon-btn.active-toggle { background: #ffffff; color: var(--matcha-deep); }
+
+    @media (max-width: 820px) {
+      .top-bar { flex-wrap: wrap; justify-content: center; padding: 10px 12px 14px; }
+      .brand-oval-center { order: -1; transform: none; margin-bottom: 4px; }
+      .top-left-nav, .top-right-nav { flex: none; justify-content: center; gap: 8px; }
+    }
+
+    /* =====================================================================
+       SÓNG LƯỢN & NÚT BO TRÒN THỦ CÔNG
+    ===================================================================== */
+    .wave-divider { display: block; width: 100%; height: 28px; overflow: hidden; line-height: 0; }
+    .wave-divider svg { width: 100%; height: 100%; display: block; }
+
+    .pill-matcha {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 24px; border-radius: 999px; border: none;
+      background: var(--matcha-pill); color: #ffffff;
+      font-family: 'Quicksand', sans-serif; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 4px 10px rgba(124, 148, 86, 0.28);
+      transition: transform 0.16s, background 0.18s;
+    }
+    .pill-matcha:hover { background: #89a063; transform: translateY(-1px); }
+    .pill-matcha:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .pill-pink {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 22px; border-radius: 999px; border: none;
+      background: var(--pink-pill); color: #ffffff;
+      font-family: 'Quicksand', sans-serif; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 4px 10px rgba(224, 128, 144, 0.28);
+      transition: transform 0.16s, background 0.18s;
+    }
+    .pill-pink:hover { background: #df8290; transform: translateY(-1px); }
+
+    .pill-cream {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 7px 18px; border-radius: 999px;
+      border: 1.5px solid var(--matcha-bar); background: #ffffff; color: var(--matcha-deep);
+      font-family: 'Quicksand', sans-serif; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; transition: background 0.18s, color 0.18s;
+    }
+    .pill-cream:hover { background: var(--matcha-pill); color: #ffffff; border-color: var(--matcha-pill); }
+
+    /* =====================================================================
+       VÙNG HIỂN THỊ 6 NGĂN TÁCH BIỆT
+    ===================================================================== */
+    .page-view { display: none; width: 100%; flex: 1; animation: fadeSoft 0.32s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeSoft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* =====================================================================
+       ẢNH LÁ BÀI THẬT — TAROT NOUVEAU (B. P. GRIMAUD, 1898 — PUBLIC DOMAIN)
+    ===================================================================== */
+    .real-tarot-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .is-reversed .real-tarot-img {
+      transform: rotate(180deg);
+    }
+
+    /* =====================================================================
+       TRANG 1: TRANG CHỦ — GIAO DIỆN TIỆM THỦ CÔNG
+    ===================================================================== */
+    .boutique-hero {
+      position: relative;
+      padding: 46px 46px 42px;
+      background-color: #fffef9;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg opacity='0.52'%3E%3Ccircle cx='14' cy='10' r='3.2' fill='%23b5c795'/%3E%3Ccircle cx='14' cy='18' r='3.2' fill='%23b5c795'/%3E%3Ccircle cx='10' cy='14' r='3.2' fill='%23b5c795'/%3E%3Ccircle cx='18' cy='14' r='3.2' fill='%23b5c795'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23fffef9'/%3E%3Ccircle cx='42' cy='40' r='2.5' fill='%23f1bcc4'/%3E%3Ccircle cx='42' cy='46' r='2.5' fill='%23f1bcc4'/%3E%3Ccircle cx='39' cy='43' r='2.5' fill='%23f1bcc4'/%3E%3Ccircle cx='45' cy='43' r='2.5' fill='%23f1bcc4'/%3E%3C/g%3E%3C/svg%3E"),
+        repeating-linear-gradient(90deg, #fce8ec 0px, #fce8ec 28px, #fffef9 28px, #fffef9 56px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .boutique-hero { grid-template-columns: 1fr; padding: 34px 20px 36px; text-align: center; }
+    }
+
+    .hero-welcome-title {
+      font-family: 'Pattaya', cursive;
+      font-size: clamp(2.8rem, 5.2vw, 4.1rem);
+      color: var(--pink-title);
+      line-height: 1.05;
+      text-shadow: 2px 2px 0 #ffffff, 0 3px 10px rgba(233, 141, 155, 0.2);
+      margin-bottom: 10px;
+    }
+    .hero-welcome-note {
+      font-size: 0.93rem;
+      color: #6b5e58;
+      background: rgba(255, 254, 249, 0.88);
+      padding: 11px 15px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      max-width: 410px;
+    }
+    @media (max-width: 760px) { .hero-welcome-note { margin: 0 auto 18px; } }
+
+    .hero-butter-arch {
+      position: relative;
+      width: 100%;
+      max-width: 304px;
+      margin: 0 auto;
+      background: var(--butter-arch);
+      border-radius: 152px 152px 22px 22px;
+      padding: 32px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 8px 22px rgba(173, 152, 108, 0.14);
+    }
+
+    .deco-flower { position: absolute; pointer-events: none; z-index: 6; }
+
+    .card-stack-box {
+      position: relative;
+      width: 140px;
+      height: 246px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .stack-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f5efe0;
+      border: 2px solid #ffffff;
+      box-shadow: 0 8px 18px rgba(72, 60, 48, 0.22);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stack-card[data-pos="0"] { transform: translate(0, 0) rotate(-1.5deg); z-index: 4; }
+    .stack-card[data-pos="1"] { transform: translate(12px, 6px) rotate(5deg); z-index: 3; }
+    .stack-card[data-pos="2"] { transform: translate(-12px, 8px) rotate(-6deg); z-index: 2; }
+    .stack-card[data-pos="3"] { transform: translate(15px, 10px) rotate(9deg); z-index: 1; }
+    .card-stack-box:hover .stack-card[data-pos="0"] { transform: translateY(-6px) rotate(-3deg) scale(1.03); }
+
+    .stack-caption { margin-top: 16px; font-size: 0.78rem; font-weight: 700; color: var(--matcha-deep); text-align: center; }
+
+    .boutique-pink-band { background: var(--blush-band); padding: 40px 28px 34px; text-align: center; }
+    .band-title-pink { font-family: 'Pattaya', cursive; font-size: 2.05rem; color: var(--pink-title); line-height: 1.15; }
+    .band-sub-pink { font-size: 0.86rem; color: #b47882; margin-top: 2px; margin-bottom: 22px; }
+
+    .four-tiles-row { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .stat-tile { display: flex; flex-direction: column; align-items: center; }
+    .stat-square {
+      width: 68px; height: 68px; background: #ffffff; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.32rem; font-weight: 700; color: var(--matcha-deep);
+      box-shadow: 0 4px 12px rgba(196, 134, 145, 0.14);
+    }
+    .stat-label { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #a67880; margin-top: 6px; }
+    .stat-colon { font-weight: 700; font-size: 1.2rem; color: #c59aa2; margin-bottom: 18px; }
+
+    .boutique-cream-band {
+      background-color: var(--cream-bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23efe9cb' stroke-width='1.6'%3E%3Ccircle cx='28' cy='28' r='12'/%3E%3Cpath d='M80 24 Q94 14 102 28 Q92 42 80 24 Z'/%3E%3Cpath d='M22 88 Q36 74 44 92 Q28 102 22 88 Z'/%3E%3Ccircle cx='90' cy='88' r='9'/%3E%3C/g%3E%3C/svg%3E");
+      padding: 30px 28px 34px; text-align: center;
+    }
+    .band-title-matcha { font-family: 'Pattaya', cursive; font-size: 2.05rem; color: var(--matcha-pill); margin-bottom: 24px; }
+
+    .carousel-wrap { display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 860px; margin: 0 auto 24px; }
+
+    .carousel-arrow-pink {
+      width: 34px; height: 34px; border-radius: 8px; border: none;
+      background: var(--pink-pill); color: #ffffff; font-size: 1.1rem; font-weight: 700;
+      cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 8px rgba(224, 128, 144, 0.25); transition: transform 0.16s, background 0.18s;
+    }
+    .carousel-arrow-pink:hover { background: #df8290; transform: scale(1.07); }
+
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; }
+    @media (max-width: 740px) { .products-grid { grid-template-columns: 1fr; } }
+
+    .product-card { display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: transform 0.2s; }
+    .product-card:hover { transform: translateY(-4px); }
+
+    .wavy-photo-box {
+      width: 100%; aspect-ratio: 1 / 0.94;
+      background: #fae3e7; border: 4px solid #f7d5dc;
+      border-radius: 34% 66% 62% 38% / 44% 38% 62% 56%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 6px 14px rgba(173, 130, 138, 0.14);
+    }
+    .mini-tarot-frame {
+      width: 82px; height: 146px;
+      border-radius: 7px; overflow: hidden;
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(66, 56, 46, 0.2);
+      background: #f5efe0;
+    }
+
+    .product-caption-pill { width: 100%; background: #fcf4cb; border-radius: 12px; padding: 10px 12px; text-align: left; }
+    .product-caption-top {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+      font-size: 0.84rem; font-weight: 700; color: var(--matcha-dark); margin-bottom: 3px;
+    }
+    .product-caption-desc { font-size: 0.76rem; color: #6b6659; line-height: 1.45; }
+
+    .boutique-matcha-band { background: var(--matcha-bar); padding: 32px 28px 40px; text-align: center; }
+    .band-title-cream { font-family: 'Pattaya', cursive; font-size: 2.05rem; color: #fffdf4; margin-bottom: 24px; }
+
+    .carousel-arrow-white {
+      width: 34px; height: 34px; border-radius: 8px; border: none;
+      background: #ffffff; color: var(--matcha-deep); font-size: 1.1rem; font-weight: 700;
+      cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 8px rgba(66, 83, 48, 0.16); transition: transform 0.16s;
+    }
+    .carousel-arrow-white:hover { transform: scale(1.07); }
+
+    .arch-cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; }
+    @media (max-width: 740px) { .arch-cards-grid { grid-template-columns: 1fr; } }
+
+    .arch-review-card { display: flex; flex-direction: column; align-items: center; }
+    .arch-window {
+      width: 100%; aspect-ratio: 1 / 0.96;
+      background: #f8ebe9; border-radius: 120px 120px 14px 14px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 6px 14px rgba(66, 83, 48, 0.16); cursor: zoom-in;
+    }
+    .review-note-box {
+      width: 100%; background: #fffdf4; border-radius: 14px;
+      padding: 12px 14px; text-align: center;
+      box-shadow: 0 4px 10px rgba(66, 83, 48, 0.12); flex: 1;
+    }
+    .review-tag { font-size: 0.78rem; font-weight: 700; color: #d77c89; margin-bottom: 4px; }
+    .review-text { font-size: 0.78rem; color: #6a625d; line-height: 1.5; }
+
+    .boutique-footer { position: relative; background: var(--cream-bg); padding: 36px 28px 180px; text-align: center; overflow: hidden; }
+    .footer-links-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+    /* =====================================================================
+       CÁC TRANG CON
+    ===================================================================== */
+    .subpage-body { padding: 32px 34px 190px; background: var(--cream-bg); }
+    @media (max-width: 720px) { .subpage-body { padding: 24px 16px 190px; } }
+
+    .back-strip {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1.5px dashed #e6d5d8;
+    }
+    .subpage-crumb { font-family: 'Space Mono', monospace; font-size: 0.72rem; color: #b47e87; text-transform: uppercase; }
+
+    .cozy-panel-two { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 26px; align-items: start; }
+    @media (max-width: 820px) { .cozy-panel-two { grid-template-columns: 1fr; } }
+
+    .cozy-box {
+      background: #ffffff; border: 2px solid #ece3d5; border-radius: 22px;
+      padding: 24px 22px; box-shadow: 0 6px 18px rgba(130, 110, 96, 0.08);
+    }
+    .cozy-box.blush { background: #fff6f7; border-color: #f4d6dc; }
+    .cozy-box.sage { background: #f5f9ef; border-color: #d6e2c4; }
+
+    .panel-title { font-family: 'Pattaya', cursive; font-size: 1.75rem; color: var(--pink-title); line-height: 1.15; }
+    .panel-title.green { color: var(--matcha-deep); }
+    .panel-sub { font-size: 0.84rem; color: var(--ink-muted); margin-top: 3px; margin-bottom: 16px; }
+
+    /* =====================================================================
+       THẺ BÀI TAROT 3D LẬT
+    ===================================================================== */
+    .cards-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0 18px;
+    }
+
+    .tarot-card {
+      width: 118px;
+      height: 208px;
+      flex-shrink: 0;
+      perspective: 1000px;
+      cursor: pointer;
+      transition: transform 0.25s ease, opacity 0.3s ease;
+    }
+    .tarot-card:hover { transform: translateY(-6px) scale(1.03); }
+    .tarot-card.spread-size { width: 118px; height: 208px; flex-shrink: 0; }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .tarot-card.flipped .card-inner { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(78, 66, 58, 0.22);
+    }
+
+    .card-back {
+      transform: rotateY(0deg);
+      background: linear-gradient(180deg, #cbe6f5 0%, #cce8d4 45%, #edf1de 72%, #f4edf5 100%);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 0 0 1.5px #d9cbb9, 0 8px 18px rgba(78, 66, 58, 0.2);
+    }
+    .card-back-img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 49%;
+      transform: scale(1.16);
+      display: block;
+    }
+    .card-back-badge {
+      position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+      padding: 2px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(157, 178, 119, 0.55);
+      color: var(--matcha-dark);
+      font-family: 'Space Mono', monospace; font-size: 0.62rem; font-weight: 700;
+      white-space: nowrap; pointer-events: none;
+    }
+
+    .card-front {
+      transform: rotateY(180deg);
+      background: #f5efe0;
+      border: 2px solid #ffffff;
+    }
+    .card-front-cap {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 4px 6px;
+      background: linear-gradient(180deg, transparent, rgba(38, 32, 28, 0.84));
+      color: #fffef9;
+      font-size: 0.68rem; font-weight: 700; text-align: center;
+    }
+
+    .slot-wrap { display: flex; flex-direction: column; align-items: center; }
+    .slot-label {
+      font-size: 0.72rem; font-weight: 700;
+      background: var(--butter-arch); color: var(--matcha-dark);
+      padding: 3px 11px; border-radius: 999px; margin-bottom: 9px;
+    }
+
+    .empty-state { padding: 26px 14px; text-align: center; color: var(--ink-muted); }
+    .universe-gif-wrap { display: flex; justify-content: center; margin-bottom: 12px; }
+    .universe-gif { width: 132px; height: 132px; object-fit: contain; display: block; }
+    .spread-gif {
+      width: 136px; height: 136px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(154, 108, 116, 0.16);
+      display: block;
+    }
+
+    .uni-reveal-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 14px; }
+    @media (max-width: 520px) { .uni-reveal-head { flex-direction: column; align-items: center; text-align: center; } }
+    .uni-thumb {
+      width: 102px; height: 180px; flex-shrink: 0; border-radius: 9px;
+      overflow: hidden; border: 2px solid #ffffff; cursor: zoom-in; background: #f5efe0;
+      box-shadow: 0 6px 14px rgba(78, 66, 58, 0.18);
+    }
+
+    .question-pad {
+      width: 100%; min-height: 76px; padding: 12px 14px;
+      border: 1.5px solid #dfd4c5; border-radius: 14px;
+      background: #ffffff; color: var(--ink); font-family: inherit; font-size: 0.92rem; resize: vertical; outline: none;
+    }
+    .question-pad:focus { border-color: var(--matcha-pill); }
+
+    .topic-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .topic-chip {
+      font-family: 'Quicksand', sans-serif; font-size: 0.76rem; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px;
+      background: #ffffff; color: var(--matcha-deep);
+      border: 1.2px solid #d5dfc2; cursor: pointer; transition: all 0.18s;
+    }
+    .topic-chip:hover, .topic-chip.active-filter { background: var(--pink-pill); color: #ffffff; border-color: var(--pink-pill); }
+
+    .chat-box { margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed #e6d5d8; }
+    .chat-messages { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .bubble { padding: 8px 13px; border-radius: 14px; font-size: 0.87rem; line-height: 1.5; }
+    .bubble.user { background: var(--matcha-pill); color: #fff; align-self: flex-end; max-width: 85%; }
+    .bubble.reply { background: #fff9f0; border: 1px solid #eadcc9; align-self: flex-start; max-width: 96%; }
+    .chat-bar { display: flex; gap: 8px; }
+    .chat-bar input { flex: 1; padding: 8px 13px; border: 1.5px solid #dfd4c5; border-radius: 999px; font-family: inherit; font-size: 0.88rem; outline: none; }
+
+    /* =====================================================================
+       TRANG Ý NGHĨA 22 LÁ TAROT NOUVEAU 1898
+    ===================================================================== */
+    .meanings-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+    .search-input {
+      flex: 1; min-width: 220px; padding: 9px 16px;
+      border: 1.5px solid #dfd4c5; border-radius: 999px;
+      background: #ffffff; font-family: inherit; font-size: 0.9rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--pink-pill); }
+
+    .meanings-layout { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 22px; align-items: start; }
+    @media (max-width: 860px) { .meanings-layout { grid-template-columns: 1fr; } }
+
+    .meanings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 11px; }
+    .meaning-thumb-btn {
+      background: #ffffff; border: 1.5px solid #ece3d5; border-radius: 14px;
+      padding: 6px; cursor: pointer; text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+      transition: transform 0.18s, border-color 0.18s, background 0.18s;
+    }
+    .meaning-thumb-btn:hover { transform: translateY(-3px); border-color: var(--pink-pill); }
+    .meaning-thumb-btn.selected { background: var(--blush-band); border-color: var(--pink-title); }
+    .meaning-thumb-art {
+      width: 100%; aspect-ratio: 149 / 264;
+      border-radius: 7px; overflow: hidden; background: #f5efe0; margin-bottom: 5px;
+    }
+    .meaning-thumb-title { font-size: 0.7rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+
+    .meaning-detail-sticky { position: sticky; top: 68px; }
+    .meaning-detail-top { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 14px; }
+    @media (max-width: 520px) { .meaning-detail-top { flex-direction: column; align-items: center; text-align: center; } }
+    .meaning-detail-card {
+      width: 118px; height: 210px; flex-shrink: 0;
+      border-radius: 9px; overflow: hidden; border: 2px solid #ffffff; cursor: zoom-in;
+      box-shadow: 0 6px 16px rgba(78, 66, 58, 0.18); background: #f5efe0;
+    }
+    .meaning-block { border-top: 1px dashed #e6d8cc; padding: 10px 0; font-size: 0.9rem; line-height: 1.6; }
+    .meaning-block b { color: var(--matcha-deep); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 2px; }
+    .meaning-nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #e6d8cc; }
+
+    /* =====================================================================
+       TRANG NGUỒN GỐC & TRANG TAROT GIÚP GÌ
+    ===================================================================== */
+    .zine-section { margin-bottom: 28px; }
+    .zine-section:last-child { margin-bottom: 0; }
+    .zine-subhead { font-family: 'Pattaya', cursive; font-size: 1.5rem; color: var(--matcha-deep); margin-bottom: 14px; }
+
+    .timeline-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 640px) { .timeline-grid { grid-template-columns: 1fr; } }
+    .timeline-card { background: #ffffff; border: 1.5px solid #ebe2d5; border-radius: 18px; padding: 16px 18px; }
+    .timeline-era { display: inline-block; font-size: 0.7rem; font-weight: 700; background: var(--butter-arch); color: var(--matcha-dark); padding: 2px 10px; border-radius: 999px; margin-bottom: 7px; }
+    .timeline-card h4 { font-size: 1rem; color: var(--matcha-dark); margin-bottom: 5px; }
+    .timeline-card p { font-size: 0.86rem; color: var(--ink-muted); }
+
+    .suits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+    @media (max-width: 560px) { .suits-grid { grid-template-columns: 1fr; } }
+    .suit-pill { background: #fffdf7; border: 1.5px solid #e6decb; border-radius: 14px; padding: 11px 13px; font-size: 0.84rem; }
+    .suit-pill strong { display: block; font-size: 0.76rem; color: #c77481; margin-bottom: 3px; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: #ffffff; border: 1.5px solid #ebe2d5; border-radius: 16px; overflow: hidden; }
+    .faq-btn {
+      width: 100%; background: none; border: none; padding: 14px 16px; text-align: left;
+      font-family: 'Quicksand', sans-serif; font-size: 0.92rem; font-weight: 700; color: var(--matcha-dark);
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .faq-btn:hover { background: #fcf7f8; }
+    .faq-sign { font-weight: 700; color: var(--pink-title); transition: transform 0.2s; }
+    .faq-item.open .faq-sign { transform: rotate(45deg); }
+    .faq-body { display: none; padding: 12px 16px 15px; font-size: 0.88rem; color: var(--ink-muted); border-top: 1px dashed #edd8dc; }
+    .faq-item.open .faq-body { display: block; }
+
+    .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    @media (max-width: 820px) { .benefits-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .benefits-grid { grid-template-columns: 1fr; } }
+    .benefit-card { background: #ffffff; border: 1.5px solid #e9e0d2; border-radius: 18px; padding: 18px 16px; }
+    .benefit-idx { font-size: 0.7rem; font-weight: 700; color: var(--pink-title); margin-bottom: 5px; }
+    .benefit-card h4 { font-size: 1rem; color: var(--matcha-dark); margin-bottom: 6px; }
+    .benefit-card p { font-size: 0.86rem; color: var(--ink-muted); }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
+    @media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+    .compare-box { border-radius: 18px; padding: 20px; border: 1.5px solid #e6decb; background: #ffffff; }
+    .compare-box.can-do { background: #f3f8ea; border-color: #d3e0be; }
+    .compare-box.limits { background: #fff6f7; border-color: #f4d6dc; }
+    .compare-box h4 { font-family: 'Pattaya', cursive; font-size: 1.3rem; color: var(--matcha-deep); margin-bottom: 10px; }
+    .compare-box.limits h4 { color: #c87683; }
+    .compare-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; }
+    .compare-box li { padding-left: 14px; position: relative; }
+    .compare-box li::before { content: "•"; position: absolute; left: 0; color: var(--pink-title); font-weight: 700; }
+
+    /* =====================================================================
+       GÓC DƯỚI TRÁI: THÔNG ĐIỆP HÔM NAY + KAOMOJI
+    ===================================================================== */
+    .daily-msg-corner {
+      position: fixed; left: 16px; bottom: 16px; width: 298px; max-width: calc(100vw - 32px); z-index: 70;
+      background: rgba(255, 254, 249, 0.97); backdrop-filter: blur(8px);
+      border: 2px solid #f0cfd6; border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(154, 108, 116, 0.18); padding: 12px 14px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .daily-msg-corner.hidden { opacity: 0; pointer-events: none; transform: translateY(18px); }
+    .widget-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border-bottom: 1.5px dashed #f0d7dc; padding-bottom: 6px; margin-bottom: 8px;
+      font-size: 0.76rem; font-weight: 700; color: var(--matcha-deep);
+    }
+    .widget-head-btns { display: flex; gap: 5px; align-items: center; }
+    .mini-ctrl {
+      background: var(--blush-band); color: #b86774; border: none; border-radius: 50%;
+      width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.82rem; font-weight: 700;
+    }
+    .mini-ctrl:hover { background: var(--pink-pill); color: #fff; }
+    .daily-msg-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: var(--ink); line-height: 1.45; }
+    .daily-msg-kaomoji { margin-top: 7px; display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--matcha-deep); font-weight: 700; }
+
+    /* =====================================================================
+       GÓC DƯỚI PHẢI: MÁY ĐĨA THAN TỐI GIẢN (ĐĨA XOAY + NHANH/CHẬM + DỪNG NHẠC)
+    ===================================================================== */
+    .vinyl-widget {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 336px;
+      max-width: calc(100vw - 28px);
+      z-index: 75;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    .vinyl-widget.hidden { opacity: 0; pointer-events: none; transform: translateY(22px); }
+
+    .vinyl-stage { position: relative; padding-top: 58px; padding-bottom: 10px; }
+
+    .vinyl-back-card {
+      position: absolute;
+      top: 0; left: 12px; right: 12px; bottom: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d6e4be 0%, #c1d3a4 100%);
+      box-shadow: 0 10px 26px rgba(78, 92, 60, 0.18);
+      padding: 11px 14px 0 112px;
+    }
+    .vinyl-meta-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .vinyl-track-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #1b2117;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .vinyl-close-mini {
+      background: none; border: none; color: #546642;
+      font-size: 0.95rem; line-height: 1; cursor: pointer; padding: 0 2px; flex-shrink: 0;
+    }
+    .vinyl-close-mini:hover { color: #111; }
+
+    .vinyl-track-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.63rem;
+      color: #546642;
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+
+    .vinyl-progress-wrap { position: relative; width: 100%; height: 10px; display: flex; align-items: center; }
+    .vinyl-progress-track { position: absolute; left: 0; right: 0; height: 3px; border-radius: 99px; background: rgba(27, 33, 23, 0.18); overflow: hidden; pointer-events: none; }
+    .vinyl-progress-fill { height: 100%; width: 0%; background: #1c2218; border-radius: 99px; }
+    .vinyl-range-input { position: relative; z-index: 2; width: 100%; height: 12px; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
+    .vinyl-range-input::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 9px; border-radius: 50%; background: #1c2218; border: 1.5px solid #ffffff; }
+    .vinyl-range-input::-moz-range-thumb { width: 9px; height: 9px; border-radius: 50%; background: #1c2218; border: 1.5px solid #ffffff; }
+
+    .vinyl-white-bar {
+      position: relative;
+      z-index: 2;
+      height: 64px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 12px 26px rgba(68, 82, 52, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px 0 118px;
+    }
+
+    .vinyl-transport {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vp-speed-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid #d5e0c3;
+      background: #f6faef;
+      color: var(--matcha-dark);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, background 0.15s, color 0.15s;
+    }
+    .vp-speed-btn:hover { background: var(--matcha-pill); color: #ffffff; border-color: var(--matcha-pill); transform: scale(1.08); }
+
+    .vp-play-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: #1b2018;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+      transition: transform 0.16s, background 0.16s;
+    }
+    .vp-play-circle:hover { transform: scale(1.07); background: var(--matcha-deep); }
+
+    .speed-badge-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1.5px solid #e7d5d9;
+      background: #fff6f7;
+      color: #b86774;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s;
+    }
+    .speed-badge-btn:hover { background: var(--pink-pill); color: #ffffff; border-color: var(--pink-pill); }
+
+    @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .vinyl-record {
+      position: absolute;
+      left: 10px;
+      top: 22px;
+      width: 96px;
+      height: 96px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      z-index: 4;
+      background:
+        conic-gradient(from 35deg, rgba(255, 255, 255, 0.24) 0deg, rgba(255, 255, 255, 0.02) 38deg, rgba(255, 255, 255, 0) 135deg, rgba(255, 255, 255, 0.2) 180deg, rgba(255, 255, 255, 0.02) 225deg, rgba(255, 255, 255, 0) 320deg, rgba(255, 255, 255, 0.24) 360deg),
+        repeating-radial-gradient(circle at center, #121413 0px, #121413 2px, #202422 2.5px, #121413 3.5px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.34), inset 0 0 0 1.5px rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: spinDisc 6.5s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-record.playing { animation-play-state: running; }
+    .vinyl-label {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #eaf3dc, #bdd19d);
+      border: 1.5px solid rgba(0, 0, 0, 0.22);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vinyl-spindle { width: 13px; height: 13px; border-radius: 50%; background: #ffffff; }
+
+    /* MODAL PHÓNG TO LÁ BÀI TAROT */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(34, 28, 26, 0.78);
+      display: none; align-items: center; justify-content: center; z-index: 120; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .zoom-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .zoom-frame {
+      width: 230px; height: 406px; border-radius: 12px; overflow: hidden;
+      border: 3px solid #fffef9; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55); background: #f5efe0;
+    }
+    .zoom-cap { color: #fffef9; font-family: 'Pattaya', cursive; font-size: 1.45rem; text-align: center; }
+    .zoom-sub { color: #e8e0d5; font-size: 0.84rem; text-align: center; max-width: 340px; }
+    .zoom-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  </style>
+</head>
+<body>
+
+  <div class="site-shell">
+
+    <!-- ================= THANH MENU XANH MATCHA + LOGO OVAL GIỮA ================= -->
+    <header class="top-bar">
+      <nav class="top-left-nav">
+        <button class="nav-item active" data-target="page-home">Trang Chủ</button>
+        <button class="nav-item" data-target="page-universe">Thông Điệp</button>
+        <button class="nav-item" data-target="page-spread">Trải Bài</button>
+      </nav>
+
+      <div class="brand-oval-center" onclick="switchPage('page-home')" title="Về Trang Chủ tueo">
+        <span class="brand-oval-text">tueo</span>
+      </div>
+
+      <div class="top-right-nav">
+        <button class="nav-item" data-target="page-meanings">Ý Nghĩa</button>
+        <button class="nav-item" data-target="page-origins">Nguồn Gốc</button>
+        <button class="nav-item" data-target="page-purpose">Tarot Giúp Gì</button>
+        <div class="corner-icons">
+          <button class="icon-btn active-toggle" id="toggleDailyBtn" title="Bật / Tắt Thông điệp hôm nay">❝</button>
+          <button class="icon-btn active-toggle" id="toggleMusicBtn" title="Bật / Tắt Đĩa nhạc">♪</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         TRANG 1: TRANG CHỦ — GIAO DIỆN TIỆM THỦ CÔNG
+    ===================================================================== -->
+    <main class="page-view active" id="page-home">
+
+      <section class="boutique-hero">
+        <div>
+          <h1 class="hero-welcome-title">Welcome!</h1>
+          <p class="hero-welcome-note">
+            Chào bạn ghé thăm góc nhỏ xem Tarot của <b>tueo</b> cùng bộ <b>Tarot Nouveau (B. P. Grimaud, 1898)</b> — bộ bài cổ điển nước Pháp thời Belle Époque thuộc phạm vi công cộng, hoàn toàn bằng tranh vẽ đời sống kín đáo và dịu mắt.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button class="pill-matcha" onclick="switchPage('page-universe')">Bóc Bài Ngay</button>
+            <button class="pill-pink" onclick="switchPage('page-spread')">Trải Bài 3 Lá</button>
+          </div>
+        </div>
+
+        <div class="hero-butter-arch">
+          <svg class="deco-flower" style="top:14px; right:-18px; width:56px;" viewBox="0 0 60 60" fill="none">
+            <circle cx="30" cy="18" r="11" fill="#a7bb86"/><circle cx="30" cy="42" r="11" fill="#a7bb86"/>
+            <circle cx="18" cy="30" r="11" fill="#a7bb86"/><circle cx="42" cy="30" r="11" fill="#a7bb86"/>
+            <circle cx="30" cy="30" r="5.5" fill="#fcf4cb"/>
+          </svg>
+          <svg class="deco-flower" style="bottom:22px; left:-24px; width:64px;" viewBox="0 0 60 60" fill="none">
+            <circle cx="30" cy="18" r="11" fill="#a7bb86"/><circle cx="30" cy="42" r="11" fill="#a7bb86"/>
+            <circle cx="18" cy="30" r="11" fill="#a7bb86"/><circle cx="42" cy="30" r="11" fill="#a7bb86"/>
+            <circle cx="30" cy="30" r="5.5" fill="#fffef9"/>
+          </svg>
+
+          <div class="card-stack-box" id="homeCardStack" title="Bấm vào chồng bài để lật lá tiếp theo"></div>
+          <div class="stack-caption" id="stackCaption">Bấm vào chồng bài để xem (1/4)</div>
+        </div>
+      </section>
+
+      <section class="boutique-pink-band">
+        <h2 class="band-title-pink">Tarot Nouveau 1898</h2>
+        <p class="band-sub-pink">ấn bản cổ điển Paris của B. P. Grimaud — miễn phí bản quyền (Public Domain)</p>
+
+        <div class="four-tiles-row">
+          <div class="stat-tile">
+            <div class="stat-square">78</div>
+            <span class="stat-label">Lá Tarot</span>
+          </div>
+          <span class="stat-colon">:</span>
+          <div class="stat-tile">
+            <div class="stat-square">22</div>
+            <span class="stat-label">Lá Atout</span>
+          </div>
+          <span class="stat-colon">:</span>
+          <div class="stat-tile">
+            <div class="stat-square">56</div>
+            <span class="stat-label">Ẩn Phụ</span>
+          </div>
+          <span class="stat-colon">:</span>
+          <div class="stat-tile">
+            <div class="stat-square">1898</div>
+            <span class="stat-label">Năm In</span>
+          </div>
+        </div>
+
+        <button class="pill-matcha" onclick="switchPage('page-origins')">Nguồn Gốc & Cần Biết</button>
+      </section>
+
+      <div class="wave-divider" style="background:var(--cream-bg);">
+        <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+          <path d="M0,0 L1200,0 L1200,18 Q1150,38 1100,18 T1000,18 T900,18 T800,18 T700,18 T600,18 T500,18 T400,18 T300,18 T200,18 T100,18 T0,18 Z" fill="#fbe2e6"/>
+        </svg>
+      </div>
+
+      <section class="boutique-cream-band">
+        <h2 class="band-title-matcha">Các Ngăn Tại tueo</h2>
+
+        <div class="carousel-wrap">
+          <button class="carousel-arrow-pink" id="prodPrevBtn" title="Xem ngăn trước">‹</button>
+          <div class="products-grid" id="homeProductsGrid"></div>
+          <button class="carousel-arrow-pink" id="prodNextBtn" title="Xem ngăn tiếp">›</button>
+        </div>
+
+        <button class="pill-pink" onclick="switchPage('page-meanings')">Tra cứu 22 lá Tarot Nouveau</button>
+      </section>
+
+      <div class="wave-divider" style="background:var(--matcha-bar);">
+        <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+          <path d="M0,0 L1200,0 L1200,18 Q1150,38 1100,18 T1000,18 T900,18 T800,18 T700,18 T600,18 T500,18 T400,18 T300,18 T200,18 T100,18 T0,18 Z" fill="#fffef8"/>
+        </svg>
+      </div>
+
+      <section class="boutique-matcha-band">
+        <h2 class="band-title-cream">Tarot Giúp Gì Cho Bạn</h2>
+
+        <div class="carousel-wrap">
+          <button class="carousel-arrow-white" id="revPrevBtn" title="Xem trước">‹</button>
+          <div class="arch-cards-grid" id="homeArchGrid"></div>
+          <button class="carousel-arrow-white" id="revNextBtn" title="Xem tiếp">›</button>
+        </div>
+
+        <div style="margin-top:8px;">
+          <button class="pill-cream" onclick="switchPage('page-purpose')">Đọc chi tiết Tarot làm gì & giúp gì</button>
+        </div>
+      </section>
+
+      <div class="wave-divider" style="background:var(--cream-bg);">
+        <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+          <path d="M0,0 L1200,0 L1200,18 Q1150,38 1100,18 T1000,18 T900,18 T800,18 T700,18 T600,18 T500,18 T400,18 T300,18 T200,18 T100,18 T0,18 Z" fill="#b8c99a"/>
+        </svg>
+      </div>
+
+      <footer class="boutique-footer">
+        <svg class="deco-flower" style="top:6px; left:18px; width:82px; opacity:0.75;" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="24" r="15" fill="#fbd7de"/><circle cx="40" cy="56" r="15" fill="#fbd7de"/>
+          <circle cx="24" cy="40" r="15" fill="#fbd7de"/><circle cx="56" cy="40" r="15" fill="#fbd7de"/>
+        </svg>
+        <svg class="deco-flower" style="bottom:86px; right:22px; width:64px; opacity:0.75;" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="24" r="15" fill="#fbd7de"/><circle cx="40" cy="56" r="15" fill="#fbd7de"/>
+          <circle cx="24" cy="40" r="15" fill="#fbd7de"/><circle cx="56" cy="40" r="15" fill="#fbd7de"/>
+        </svg>
+
+        <h2 class="band-title-pink" style="font-size:1.85rem;">Góc Nhỏ Của tueo</h2>
+        <p style="font-size:0.84rem; color:var(--ink-muted); margin-top:4px;">
+          Tarot Nouveau (B. P. Grimaud, 1898) — Nguồn lưu trữ công cộng Bibliothèque nationale de France / Wikimedia Commons
+        </p>
+        <div class="footer-links-row">
+          <button class="pill-cream" onclick="switchPage('page-universe')">Thông Điệp Vũ Trụ</button>
+          <button class="pill-cream" onclick="switchPage('page-spread')">Trải Bài</button>
+          <button class="pill-cream" onclick="switchPage('page-meanings')">Ý Nghĩa Lá Bài</button>
+          <button class="pill-cream" onclick="switchPage('page-origins')">Nguồn Gốc</button>
+          <button class="pill-cream" onclick="switchPage('page-purpose')">Tarot Giúp Gì</button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- =====================================================================
+         TRANG 2: THÔNG ĐIỆP VŨ TRỤ
+    ===================================================================== -->
+    <section class="page-view" id="page-universe">
+      <div class="subpage-body">
+        <div class="back-strip">
+          <button class="pill-cream" onclick="switchPage('page-home')">← Về Trang Chủ</button>
+          <span class="subpage-crumb">01 // Thông Điệp Vũ Trụ</span>
+        </div>
+
+        <div class="cozy-panel-two">
+          <div class="cozy-box sage">
+            <h2 class="panel-title green">Thông Điệp Vũ Trụ</h2>
+            <p class="panel-sub">Hít sâu 3 giây rồi chạm vào 1 trong 4 lá bài thu hút trực giác của bạn nhất.</p>
+            <div class="cards-stage" id="universeDeck"></div>
+            <div style="text-align:center;">
+              <button class="pill-matcha" id="shuffleUniverseBtn">↻ Tráo lại bộ bài</button>
+            </div>
+          </div>
+
+          <div class="cozy-box blush">
+            <h2 class="panel-title">Tín Hiệu Hôm Nay</h2>
+            <p class="panel-sub">Bấm vào lá bài đã mở để phóng to ngắm tranh in 1898.</p>
+            <div id="universeReadingBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TRANG 3: TRẢI BÀI 3 LÁ (KÈM GIF RÁI CÁ UỐNG SỮA DÂU)
+    ===================================================================== -->
+    <section class="page-view" id="page-spread">
+      <div class="subpage-body">
+        <div class="back-strip">
+          <button class="pill-cream" onclick="switchPage('page-home')">← Về Trang Chủ</button>
+          <span class="subpage-crumb">02 // Trải Bài 3 Lá</span>
+        </div>
+
+        <div class="cozy-panel-two">
+          <div class="cozy-box sage">
+            <h2 class="panel-title green">Trải Bài</h2>
+            <p class="panel-sub">Gõ điều bạn đang băn khoăn rồi xào bài và lật 3 lá (Bối cảnh — Hiện tại — Lời khuyên).</p>
+
+            <textarea id="spreadQuestion" class="question-pad" placeholder="Viết câu hỏi của bạn vào đây... (VD: Sắp tới chuyện học tập hoặc công việc của mình có chuyển biến gì?)"></textarea>
+
+            <div class="topic-row">
+              <span class="topic-chip" onclick="fillQuestion('Chuyện tình cảm của mình trong thời gian tới sẽ như thế nào?')">Tình yêu</span>
+              <span class="topic-chip" onclick="fillQuestion('Công việc và học tập sắp tới của mình cần chú ý điều gì?')">Công việc</span>
+              <span class="topic-chip" onclick="fillQuestion('Tài chính thời gian tới của mình có tín hiệu nào?')">Tài chính</span>
+              <span class="topic-chip" onclick="fillQuestion('Mình có nên thay đổi hướng đi hiện tại không?')">Quyết định</span>
+            </div>
+
+            <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;">
+              <button class="pill-matcha" id="startSpreadBtn">Xào Bài & Rút 3 Lá</button>
+              <button class="pill-cream" id="resetSpreadBtn" style="display:none;">↻ Trải bài mới</button>
+            </div>
+
+            <div class="cards-stage" id="spreadDeck">
+              <div class="empty-state" style="border:1.5px dashed #cad7b4; border-radius:16px; width:100%;">
+                <p style="font-size:0.86rem;">Nhập câu hỏi phía trên rồi bấm <b>Xào Bài & Rút 3 Lá</b> để bắt đầu nhé.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cozy-box blush">
+            <h2 class="panel-title">Diễn Giải Trải Bài</h2>
+            <p class="panel-sub">Tarot Nouveau (Grimaud, 1898) — Bài 2 đầu Thành thị (Xuôi) & Đồng quê (Ngược).</p>
+
+            <div id="spreadReadingContent"></div>
+
+            <div class="chat-box" id="spreadChatBox" style="display:none;">
+              <div class="chat-messages" id="spreadChatLog"></div>
+              <div class="chat-bar">
+                <input type="text" id="followUpInput" placeholder="Hỏi thêm về 3 lá bài vừa rút..." />
+                <button class="pill-pink" id="sendFollowUpBtn" style="padding:7px 18px;">Gửi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TRANG 4: Ý NGHĨA 22 LÁ TAROT NOUVEAU 1898
+    ===================================================================== -->
+    <section class="page-view" id="page-meanings">
+      <div class="subpage-body">
+        <div class="back-strip">
+          <button class="pill-cream" onclick="switchPage('page-home')">← Về Trang Chủ</button>
+          <span class="subpage-crumb">03 // Ý Nghĩa 22 Lá Tarot Nouveau</span>
+        </div>
+
+        <div class="cozy-box">
+          <h2 class="panel-title">Ý Nghĩa Lá Bài Tarot</h2>
+          <p class="panel-sub">Tra cứu trọn bộ 22 lá Atout & L'Excuse của Tarot Nouveau 1898 — bấm nút đổi chiều Xuôi / Ngược để xem cả 2 khung tranh Thành thị & Đồng quê.</p>
+
+          <div class="meanings-toolbar">
+            <input type="text" class="search-input" id="meaningSearchInput" placeholder="Tìm theo tên lá (VD: Mùa Xuân, Bình Minh, Nghệ Thuật, Tuổi Trẻ...)" />
+            <div class="topic-row" style="margin:0;">
+              <button class="topic-chip active-filter" data-mfilter="all">Tất cả (22)</button>
+              <button class="topic-chip" data-mfilter="ages">Khởi đầu & Tứ Độ Tuổi</button>
+              <button class="topic-chip" data-mfilter="time">Tứ Thời & Nguyên Tố</button>
+              <button class="topic-chip" data-mfilter="leisure">Tứ Thú Vui</button>
+              <button class="topic-chip" data-mfilter="seasons">Tứ Mùa & Lễ Hội</button>
+            </div>
+          </div>
+
+          <div class="meanings-layout">
+            <div class="meanings-grid" id="meaningsGrid"></div>
+            <div class="cozy-box blush meaning-detail-sticky" id="meaningDetailPanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TRANG 5: NGUỒN GỐC & NHỮNG ĐIỀU VỀ TAROT CẦN BIẾT
+    ===================================================================== -->
+    <section class="page-view" id="page-origins">
+      <div class="subpage-body">
+        <div class="back-strip">
+          <button class="pill-cream" onclick="switchPage('page-home')">← Về Trang Chủ</button>
+          <span class="subpage-crumb">04 // Nguồn Gốc & Những Điều Cần Biết</span>
+        </div>
+
+        <div class="cozy-box">
+          <h2 class="panel-title">Nguồn Gốc & Những Điều Cần Biết</h2>
+          <p class="panel-sub">Lịch sử Tarot từ nước Ý thế kỷ 15 đến bộ Tarot Nouveau cổ điển nước Pháp năm 1898.</p>
+
+          <div class="zine-section">
+            <h3 class="zine-subhead">1. Hành trình lịch sử của bài Tarot</h3>
+            <div class="timeline-grid">
+              <div class="timeline-card">
+                <span class="timeline-era">Thế Kỷ 15 • Bắc Ý</span>
+                <h4>Bộ bài quý tộc Tarocchi</h4>
+                <p>Tarot xuất hiện đầu tiên tại Milan và Ferrara dưới tên <i>Trionfi</i> / <i>Tarocchi</i> — những bộ bài vẽ tay mạ vàng sang trọng như bộ Visconti-Sforza.</p>
+              </div>
+              <div class="timeline-card">
+                <span class="timeline-era">Thế Kỷ 18 • Pháp</span>
+                <h4>Tarot de Marseille & Chiêm nghiệm</h4>
+                <p>Khi lan sang Pháp, Tarot được tiêu chuẩn hóa hình vẽ và bắt đầu được nghiên cứu như một hệ thống biểu tượng triết học và chiêm nghiệm nội tâm.</p>
+              </div>
+              <div class="timeline-card">
+                <span class="timeline-era">Năm 1898 • Paris</span>
+                <h4>Tarot Nouveau — B. P. Grimaud</h4>
+                <p>Nhà in nổi tiếng Grimaud (Paris) phát hành bộ <b>Tarot Nouveau</b> mang phong cách hội họa đời sống Belle Époque: 21 lá Atout thiết kế 2 đầu Thành thị & Đồng quê, kín đáo, tươi sáng và thuộc phạm vi công cộng (Public Domain).</p>
+              </div>
+              <div class="timeline-card">
+                <span class="timeline-era">Thế Kỷ 20 – Nay</span>
+                <h4>Tarot hiện đại & tự soi chiếu</h4>
+                <p>Tarot ngày nay được yêu thích rộng rãi trên khắp thế giới như một công cụ nghệ thuật giúp lắng nghe trực giác, ghi nhật ký cảm xúc và khám phá góc nhìn mới.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="zine-section">
+            <h3 class="zine-subhead">2. Cấu trúc một bộ bài Tarot 78 lá</h3>
+            <div class="cozy-box sage">
+              <p style="font-size:0.9rem; margin-bottom:8px;"><b>• 22 lá Ẩn Chính / Atout (0 – XXI):</b> Trong Tarot Nouveau, 22 lá này kể câu chuyện đời sống trọn vẹn qua <i>L'Excuse (Khởi đầu), Tứ Độ Tuổi, Tứ Thời Trong Ngày, Tứ Nguyên Tố, Tứ Thú Vui, Tứ Mùa</i> và <i>Lễ Hội Trọn Vẹn</i>.</p>
+              <p style="font-size:0.9rem;"><b>• 56 lá Ẩn Phụ (4 chất bài — 4 nguyên tố):</b></p>
+              <div class="suits-grid">
+                <div class="suit-pill"><strong>Gậy / Chuồn (Nguyên tố Lửa)</strong>Đam mê, ý chí, hành động, động lực sáng tạo và nhiệt huyết.</div>
+                <div class="suit-pill"><strong>Cốc / Cơ (Nguyên tố Nước)</strong>Cảm xúc, tình yêu thương, sự gắn kết và trực giác tinh tế.</div>
+                <div class="suit-pill"><strong>Kiếm / Bích (Nguyên tố Khí)</strong>Lý trí, suy nghĩ, sự minh bạch, giao tiếp và quyết định tỉnh táo.</div>
+                <div class="suit-pill"><strong>Xu / Rô (Nguyên tố Đất)</strong>Công việc, tài chính, kỹ năng thực tế, sức khỏe và nền tảng vững vàng.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zine-section">
+            <h3 class="zine-subhead">3. Những điều cần biết khi mới xem Tarot</h3>
+            <div class="faq-list" id="originsFaqList">
+              <div class="faq-item open">
+                <button class="faq-btn"><span>1. Vì sao tueo dùng bộ Tarot Nouveau (Grimaud, 1898)?</span><span class="faq-sign">+</span></button>
+                <div class="faq-body">Bộ bài xuất bản năm 1898 nên <b>100% không bị bản quyền (Public Domain)</b>, là tranh in thạch bản cổ điển thật lưu trữ tại Thư viện Quốc gia Pháp (không phải ảnh AI vẽ), đồng thời toàn bộ 22 lá đều khắc họa khung cảnh đời sống châu Âu kín đáo, dịu dàng, không có hình ảnh khỏa thân hay u ám.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-btn"><span>2. Bài Xuôi và Bài Ngược trong Tarot Nouveau có ý nghĩa gì?</span><span class="faq-sign">+</span></button>
+                <div class="faq-body">Mỗi lá Atout của Tarot Nouveau được vẽ <b>2 khung cảnh đối xứng hai đầu</b>: chiều <b>Xuôi</b> đại diện cho mặt <i>Thành thị / Chủ động / Hướng ngoại</i>, còn chiều <b>Ngược</b> đại diện cho mặt <i>Đồng quê / Tĩnh lặng / Hướng nội</i>. Vì vậy bài ngược không mang nghĩa xấu, mà chỉ nhắc bạn chuyển sang nhịp chậm rãi và sâu lắng hơn.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-btn"><span>3. Có cần năng lực đặc biệt mới xem Tarot được không?</span><span class="faq-sign">+</span></button>
+                <div class="faq-body">Không cần. Tarot là ngôn ngữ của hình ảnh và biểu tượng. Chỉ cần giữ tâm thế cởi mở, đọc kỹ chi tiết trên lá bài và liên hệ với câu chuyện thực tế của mình, ai cũng có thể tự chiêm nghiệm rất hiệu quả.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-btn"><span>4. Đặt câu hỏi thế nào để trải bài có ích nhất?</span><span class="faq-sign">+</span></button>
+                <div class="faq-body">Nên đặt các câu hỏi mở mang tính chủ động như <i>"Mình nên lưu ý điều gì trong công việc tháng tới?"</i> hoặc <i>"Mình cần làm gì để mối quan hệ tốt hơn?"</i> thay vì hỏi lặp lại một câu quá nhiều lần trong cùng một ngày.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TRANG 6: TAROT CÓ THỂ LÀM GÌ & GIÚP GÌ
+    ===================================================================== -->
+    <section class="page-view" id="page-purpose">
+      <div class="subpage-body">
+        <div class="back-strip">
+          <button class="pill-cream" onclick="switchPage('page-home')">← Về Trang Chủ</button>
+          <span class="subpage-crumb">05 // Tarot Làm Được Gì & Giúp Gì</span>
+        </div>
+
+        <div class="cozy-box">
+          <h2 class="panel-title">Tarot Có Thể Làm Gì & Giúp Gì</h2>
+          <p class="panel-sub">Sử dụng Tarot như một chiếc gương soi chiếu dịu dàng, tỉnh táo và luôn tôn trọng quyền tự chủ của bạn.</p>
+
+          <div class="benefits-grid">
+            <div class="benefit-card">
+              <div class="benefit-idx">01 // Phản chiếu nội tâm</div>
+              <h4>Gọi tên cảm xúc bên trong</h4>
+              <p>Khi lòng có nhiều suy nghĩ rối ren khó diễn đạt, hình ảnh trên lá bài giúp bạn nhận diện rõ điều mình thật sự mong chờ hoặc còn lo lắng.</p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-idx">02 // Gỡ rối lựa chọn</div>
+              <h4>Tách vấn đề thành từng lớp rõ ràng</h4>
+              <p>Trải bài 3 lá (Bối cảnh — Hiện tại — Lời khuyên) giúp bạn sắp xếp lại thông tin để cân nhắc thấu đáo trước mỗi ngã rẽ.</p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-idx">03 // Góc nhìn mới</div>
+              <h4>Thoát khỏi lối nghĩ quen thuộc</h4>
+              <p>Những khung cảnh Thành thị & Đồng quê trên lá Tarot Nouveau khuyến khích bạn nhìn một tình huống ở cả hai chiều chủ động và tĩnh lặng.</p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-idx">04 // Chánh niệm</div>
+              <h4>Tạo khoảng lặng mỗi ngày</h4>
+              <p>Dành 3 phút nghe nhạc đĩa than, hít thở sâu và bóc một lá thông điệp vũ trụ giúp tâm trí dịu lại giữa nhịp sống vội vã.</p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-idx">05 // Mối quan hệ</div>
+              <h4>Soi lại cách giao tiếp & kết nối</h4>
+              <p>Giúp bạn nhận ra những kỳ vọng chưa nói ra hoặc ranh giới cần thiết để trò chuyện chân thành hơn với người xung quanh.</p>
+            </div>
+            <div class="benefit-card">
+              <div class="benefit-idx">06 // Sáng tạo</div>
+              <h4>Khơi mở cảm hứng & viết nhật ký</h4>
+              <p>Dùng lá bài rút được mỗi tuần làm gợi ý viết nhật ký cá nhân giúp bạn theo dõi hành trình trưởng thành của chính mình.</p>
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-box can-do">
+              <h4>Tarot nên được dùng để...</h4>
+              <ul>
+                <li>Lắng nghe bản thân, sắp xếp cảm xúc và đối thoại nội tâm trung thực.</li>
+                <li>Nhận ra những góc khuất hoặc thói quen lặp lại mà mình vô tình bỏ qua.</li>
+                <li>Tìm thêm gợi ý hành động tích cực cho giai đoạn sắp tới.</li>
+                <li>Nuôi dưỡng sự bình tâm, lạc quan và chủ động thay đổi theo hướng tốt hơn.</li>
+              </ul>
+            </div>
+            <div class="compare-box limits">
+              <h4>Tarot không thay thế cho...</h4>
+              <ul>
+                <li><b>Quyền tự chủ của bạn:</b> Tương lai không bao giờ cố định; mọi lựa chọn và nỗ lực thực tế của bạn mới tạo nên kết quả.</li>
+                <li><b>Chuyên gia y tế & tâm lý:</b> Không dùng lá bài để chẩn đoán bệnh hay thay thế điều trị chuyên môn.</li>
+                <li><b>Tư vấn tài chính & pháp lý:</b> Các quyết định tiền bạc, hợp đồng lớn luôn cần dữ liệu kiểm chứng rõ ràng.</li>
+                <li><b>Trò chuyện thẳng thắn:</b> Muốn hiểu một người, đối thoại chân thành ngoài đời luôn quan trọng hơn mọi suy đoán.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="text-align:center; padding-top:6px;">
+            <button class="pill-matcha" onclick="switchPage('page-universe')" style="margin-right:8px;">Bóc Thông Điệp Vũ Trụ</button>
+            <button class="pill-pink" onclick="switchPage('page-spread')">Bắt Đầu Trải Bài</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= GÓC DƯỚI TRÁI: THÔNG ĐIỆP HÔM NAY + KAOMOJI ================= -->
+  <aside class="daily-msg-corner" id="dailyWidget">
+    <div class="widget-head">
+      <span>Thông điệp hôm nay <span id="headKaomoji">(˶ᵔ ᵕ ᵔ˶)</span></span>
+      <div class="widget-head-btns">
+        <button class="mini-ctrl" id="nextDailyBtn" title="Đổi thông điệp mới (không giới hạn)">↻</button>
+        <button class="mini-ctrl" id="closeDailyBtn" title="Ẩn Thông điệp hôm nay">×</button>
+      </div>
+    </div>
+    <div class="daily-msg-text" id="dailyText"></div>
+    <div class="daily-msg-kaomoji">
+      <span id="dailyKaomojiSide"></span>
+      <span id="dailyAuthor"></span>
+    </div>
+  </aside>
+
+  <!-- ================= GÓC DƯỚI PHẢI: MÁY ĐĨA THAN TỐI GIẢN (XOAY + NHANH/CHẬM + DỪNG) ================= -->
+  <aside class="vinyl-widget" id="musicWidget">
+    <div class="vinyl-stage">
+      <div class="vinyl-back-card">
+        <div class="vinyl-meta-top">
+          <div class="vinyl-track-name" id="musicTitleDisplay">miracles-take-time</div>
+          <button class="vinyl-close-mini" id="closeMusicBtn" title="Ẩn đĩa nhạc">×</button>
+        </div>
+        <div class="vinyl-track-sub">
+          <span id="curTimeText">00:00</span> / <span id="durTimeText">00:00</span>
+        </div>
+        <div class="vinyl-progress-wrap">
+          <div class="vinyl-progress-track">
+            <div class="vinyl-progress-fill" id="progressFill"></div>
+          </div>
+          <input type="range" class="vinyl-range-input" id="seekSlider" min="0" max="100" value="0" step="0.1" title="Kéo để tua nhạc">
+        </div>
+      </div>
+
+      <!-- Đĩa than xoay (tự xoay nhanh/chậm theo tốc độ nhạc) -->
+      <div class="vinyl-record" id="vinylRecord" title="Bấm để phát / dừng nhạc">
+        <div class="vinyl-label">
+          <div class="vinyl-spindle"></div>
+        </div>
+      </div>
+
+      <!-- Thanh trắng: Chậm (-) | Dừng/Phát | Nhanh (+) | Mức tốc độ (1.0x) -->
+      <div class="vinyl-white-bar">
+        <div class="vinyl-transport">
+          <button class="vp-speed-btn" id="slowerBtn" title="Chậm lại">−</button>
+
+          <button class="vp-play-circle" id="playPauseBtn" title="Phát / Dừng nhạc">
+            <svg id="playSvg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="7 4 20 12 7 20 7 4"></polygon>
+            </svg>
+            <svg id="pauseSvg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+              <rect x="6" y="4" width="4.5" height="16" rx="1"></rect>
+              <rect x="13.5" y="4" width="4.5" height="16" rx="1"></rect>
+            </svg>
+          </button>
+
+          <button class="vp-speed-btn" id="fasterBtn" title="Nhanh hơn">+</button>
+        </div>
+
+        <button class="speed-badge-btn" id="speedBadgeBtn" title="Bấm để đưa về tốc độ gốc 1.0x">1.0x</button>
+      </div>
+    </div>
+
+    <audio id="bgMusicPlayer" loop preload="metadata"></audio>
+  </aside>
+
+  <!-- MODAL PHÓNG TO LÁ BÀI TAROT -->
+  <div class="modal-bg" id="zoomModal" onclick="this.classList.remove('open')">
+    <div class="zoom-wrap" onclick="event.stopPropagation()">
+      <div class="zoom-frame" id="zoomFrame"></div>
+      <div class="zoom-cap" id="zoomCaption"></div>
+      <div class="zoom-sub" id="zoomSub"></div>
+      <div class="zoom-actions">
+        <button class="pill-pink" id="zoomGoMeaningBtn">Xem ý nghĩa chi tiết →</button>
+        <button class="pill-cream" onclick="document.getElementById('zoomModal').classList.remove('open')">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       0. ĐƯỜNG DẪN ẢNH LƯNG BÀI, 2 GIF & FILE NHẠC (SỬA ĐÚNG 4 DÒNG NÀY)
+    ===================================================================== */
+    const CARD_BACK_IMAGE = "lung-bai.png";           // Ảnh lưng bài ấm trà & đài sen
+    const UNIVERSE_GIF    = "usagi.gif";              // GIF chú thỏ ở ngăn Thông Điệp Vũ Trụ
+    const SPREAD_GIF      = "rakko.gif";              // GIF rái cá uống sữa dâu ở ngăn Trải Bài
+    const MUSIC_FILE      = "miracles-take-time.mp3"; // File nhạc Vintage Orchestra (.mp3 hoặc .mp4)
+    const MUSIC_TITLE     = "Miracles Take Time";
+
+    function handleCardBackError(img) {
+      const tried = img.dataset.tried || "";
+      if (!tried.includes("jpg")) { img.dataset.tried = tried + ",jpg"; img.src = "lung-bai.jpg"; }
+      else if (!tried.includes("jpeg")) { img.dataset.tried = tried + ",jpeg"; img.src = "lung-bai.jpeg"; }
+      else { img.style.display = "none"; }
+    }
+
+    function handleGifError(img) {
+      const tried = img.dataset.tried || "";
+      if (!tried.includes("png")) { img.dataset.tried = tried + ",png"; img.src = "usagi.png"; }
+      else if (!tried.includes("webp")) { img.dataset.tried = tried + ",webp"; img.src = "usagi.webp"; }
+      else { img.style.display = "none"; }
+    }
+
+    function handleSpreadGifError(img) {
+      const tried = img.dataset.tried || "";
+      if (!tried.includes("png")) { img.dataset.tried = tried + ",png"; img.src = "rakko.png"; }
+      else if (!tried.includes("webp")) { img.dataset.tried = tried + ",webp"; img.src = "rakko.webp"; }
+      else { img.style.display = "none"; }
+    }
+
+    /* =====================================================================
+       1. BỘ BÀI THẬT KHÔNG BẢN QUYỀN & KHÔNG ẢNH KHỎA THÂN:
+          TAROT NOUVEAU — B. P. GRIMAUD (PARIS, 1898 — PUBLIC DOMAIN / BnF)
+    ===================================================================== */
+    function grimaudUrl(code) {
+      return `https://commons.wikimedia.org/wiki/Special:FilePath/Tarot_nouveau_-_Grimaud_-_1898_-_Trumps_-_${code}.jpg?width=480`;
+    }
+    function grimaudFullUrl(code) {
+      return `https://commons.wikimedia.org/wiki/Special:FilePath/Tarot_nouveau_-_Grimaud_-_1898_-_Trumps_-_${code}.jpg`;
+    }
+
+    const TAROT_DECK = [
+      { id: "Excuse", num: "0", name: "L'Excuse — Chàng Du Ca", sub: "Tự do & Khởi đầu mới", group: "ages", keywords: "Tự do, bước ngoặt bất ngờ, tinh thần phiêu lưu, nhẹ lòng", universe: "Chàng nhạc công du ca gảy đàn bước đi không vướng bận. Vũ trụ đang mở ra cho bạn một khoảng trống tự do để thử điều mới mẻ mà không cần quá lo lắng về khuôn mẫu cũ.", upright: "Chiều Thành thị (Chủ động): Một cơ hội hoặc bước rẽ đầy bất ngờ đang đến; hãy bước tới bằng sự tò mò và tự tin.", reversed: "Chiều Đồng quê (Hướng nội): Hãy cho mình chút thời gian thả lỏng trước khi quyết định, tránh vội vàng theo cảm tính nhất thời.", love: "Làn gió tươi mới, tự nhiên và chân thành không gò bó trong tình cảm.", career: "Khởi đầu hướng đi mới, thử sức với lĩnh vực sáng tạo hoặc thay đổi nhịp làm việc." },
+      { id: "01", num: "I", name: "Le Petit — Kẻ Mộng Mơ", sub: "Cảm hứng cá nhân & Khởi sinh", group: "ages", keywords: "Khởi đầu nhỏ bé, cảm xúc tinh tế, nghệ sĩ, tiềm năng", universe: "Mọi hành trình lớn đều bắt đầu từ một bước chân rất nhỏ. Hãy trân trọng sự nhạy cảm và những ý tưởng giản dị đang nảy mầm trong bạn hôm nay.", upright: "Chiều Thành thị (Vũ công & Khởi nhịp): Năng lượng sáng tạo và sức hút cá nhân đang lên cao; hãy mạnh dạn cất bước đầu tiên.", reversed: "Chiều Đồng quê (Chú hề trầm tư): Có đôi chút tự ti hoặc suy nghĩ nhiều; hãy nhẹ nhàng động viên chính mình thay vì khắt khe.", love: "Những rung động tinh tế, ngọt ngào nhưng cần chút dũng cảm để mở lời.", career: "Khởi động dự án nhỏ hoặc học một kỹ năng mới sẽ sớm mở ra bất ngờ lớn." },
+      { id: "02", num: "II", name: "L'Enfance — Tuổi Thơ", sub: "Tứ Độ Tuổi • Sự hồn nhiên", group: "ages", keywords: "Hồn nhiên, vui tươi, tò mò, khởi sắc", universe: "Khung cảnh trẻ nhỏ nô đùa trong công viên nhắc bạn đánh thức sự vui vẻ nguyên sơ bên trong mình. Đừng quên tận hưởng những niềm vui nhỏ bé hôm nay.", upright: "Chiều Thành thị (Công viên): Tinh thần hứng khởi, tin vui nhẹ nhàng và nguồn năng lượng rất trong trẻo.", reversed: "Chiều Đồng quê (Hội làng): Hãy quay về với những sở thích giản dị thời thơ ấu để nạp lại năng lượng ấm áp.", love: "Sự chân thành, trong sáng và nhiều tiếng cười thoải mái khi ở cạnh nhau.", career: "Học hỏi nhanh nhờ tâm thế cởi mở, không ngại đặt câu hỏi mới." },
+      { id: "03", num: "III", name: "La Jeunesse — Tuổi Trẻ", sub: "Tứ Độ Tuổi • Sức sống & Kết bạn", group: "ages", keywords: "Nhiệt huyết, tình bạn, sức sống, kết nối mới", universe: "Sức trẻ và tinh thần đồng hành đang bao quanh bạn. Những cuộc gặp gỡ thú vị với bạn bè hay cộng sự sẽ mang đến cho bạn nhiều cảm hứng mới.", upright: "Chiều Thành thị (Ba thiếu nữ dạo phố): Tự tin thể hiện phong cách riêng, mở rộng giao tiếp và kết nối xã hội rất thuận lợi.", reversed: "Chiều Đồng quê (Nhóm bạn trong vườn): Đôi khi một cuộc hẹn thân tình với vài người bạn cũ lại mang đến sự bình yên quý giá hơn đám đông.", love: "Giai đoạn hẹn hò nhiều cảm xúc tươi trẻ, cởi mở và đầy sức sống.", career: "Làm việc nhóm ăn ý, nhiều ý tưởng mới và dễ gặp được người đồng hành hợp ý." },
+      { id: "04", num: "IV", name: "La Maturité — Trưởng Thành", sub: "Tứ Độ Tuổi • Vững vàng & Trách nhiệm", group: "ages", keywords: "Ổn định, bản lĩnh, chăm lo, xây dựng nền tảng", universe: "Bạn đang đứng ở giai đoạn chín muồi và vững vàng hơn rất nhiều so với trước đây. Sự chỉn chu và trách nhiệm của bạn đang tạo nên nền tảng đáng tin cậy.", upright: "Chiều Thành thị (Trong văn phòng): Tập trung cao độ, xử lý công việc bài bản và khẳng định uy tín cá nhân.", reversed: "Chiều Đồng quê (Chăm sóc gia đình): Nhắc bạn cân bằng giữa công việc và tổ ấm, đừng quên dành thời gian cho người thân.", love: "Sự nghiêm túc, che chở và cùng nhau xây dựng cảm giác an toàn lâu dài.", career: "Thời điểm rất tốt để củng cố vị thế, quản lý kế hoạch và gặt hái sự tin tưởng." },
+      { id: "05", num: "V", name: "La Vieillesse — Trí Tuệ", sub: "Tứ Độ Tuổi • Kinh nghiệm & Tĩnh tại", group: "ages", keywords: "Kinh nghiệm, điềm tĩnh, cố vấn, chiều sâu", universe: "Sự khôn ngoan đến từ việc quan sát chậm rãi và học từ những gì đã qua. Một lời khuyên từ người đi trước có thể soi sáng đúng điều bạn đang tìm.", upright: "Chiều Thành thị (Bậc trưởng bối): Đưa ra quyết định chín chắn, nhìn xa trông rộng và nhận được sự kính trọng.", reversed: "Chiều Đồng quê (Hồi ức ấm áp): Dành thời gian chiêm nghiệm lại hành trình cũ để rút ra bài học quý giá cho hiện tại.", love: "Mối quan hệ trưởng thành, bao dung, thấu hiểu không cần phô trương.", career: "Kinh nghiệm tích lũy phát huy giá trị; rất hợp để cố vấn, nghiên cứu hoặc học chuyên sâu." },
+      { id: "06", num: "VI", name: "Le Matin — Bình Minh", sub: "Tứ Thời • Khởi đầu rạng rỡ", group: "time", keywords: "Bình minh, năng lượng mới, tỉnh táo, bắt đầu sớm", universe: "Ánh sáng buổi sáng tinh khôi đang chiếu rọi lên kế hoạch của bạn. Đây là thời điểm đẹp nhất để bắt đầu một thói quen mới hoặc khởi động việc bạn đã lên ý tưởng.", upright: "Chiều Thành thị (Bữa sáng ấm cúng): Một ngày mới gọn gàng, tỉnh táo và tràn đầy tinh thần lạc quan.", reversed: "Chiều Đồng quê (Gặt lúa sớm): Bắt tay vào làm từ những việc thiết thực nhất ngay hôm nay sẽ giúp bạn sớm thấy kết quả.", love: "Không khí tươi mới, nhẹ nhàng sau những suy tư đã qua.", career: "Khởi động dự án mới rất hanh thông; sự chủ động sớm mang lại lợi thế lớn." },
+      { id: "07", num: "VII", name: "L'Après-midi — Buổi Chiều", sub: "Tứ Thời • Trò chuyện & Nghỉ giữa chặng", group: "time", keywords: "Đối thoại, thư thái, cân bằng nhịp độ, chia sẻ", universe: "Buổi chiều dịu nắng là lúc nhìn lại nửa chặng đường đã đi, trò chuyện cởi mở và cho bản thân một khoảng nghỉ ngắn trước khi tăng tốc tiếp.", upright: "Chiều Thành thị (Phòng khách trà chiều): Những cuộc trò chuyện thẳng thắn, nhã nhặn giúp mở ra thỏa thuận và sự thấu hiểu.", reversed: "Chiều Đồng quê (Nghỉ ngơi trên đồng): Cơ thể và tâm trí đang cần một nhịp xả hơi; nghỉ một chút sẽ giúp bạn đi xa hơn.", love: "Cuộc hẹn trò chuyện sâu sắc giúp hai người hiểu rõ suy nghĩ của nhau.", career: "Trao đổi thông tin mượt mà, hợp tác hài hòa và giữ tiến độ ổn định." },
+      { id: "08", num: "VIII", name: "Le Soir — Buổi Tối", sub: "Tứ Thời • Âm nhạc & Sum vầy", group: "time", keywords: "Sum họp, âm nhạc, ấm cúng, hài hòa cảm xúc", universe: "Khung cảnh phòng hòa nhạc và gia đình quây quần trước hiên nhà mang đến cảm giác đủ đầy và bình an. Hôm nay hãy ưu tiên sự ấm áp bên những người bạn thương.", upright: "Chiều Thành thị (Phòng hòa nhạc): Hòa hợp nhịp nhàng, tìm thấy niềm vui tinh thần qua nghệ thuật và những mối quan hệ đẹp.", reversed: "Chiều Đồng quê (Sum họp bên hiên nhà): Trở về với sự giản dị, ấm cúng của gia đình giúp xoa dịu mọi mệt mỏi bên ngoài.", love: "Sự đồng điệu sâu lắng, ấm áp và tràn đầy cảm giác thuộc về nhau.", career: "Môi trường làm việc thân thiện, phối hợp nhịp nhàng như một bản hòa tấu." },
+      { id: "09", num: "IX", name: "La Nuit — Đêm Tĩnh Lặng", sub: "Tứ Thời • Trở về & Cảnh giác", group: "time", keywords: "Tĩnh lặng, trở về, thận trọng, lắng nghe nội tâm", universe: "Khi màn đêm buông xuống, mọi ồn ào tạm lắng để tiếng nói bên trong cất lên rõ nhất. Hãy bước chậm, giữ sự tỉnh táo và nghỉ ngơi thật trọn vẹn.", upright: "Chiều Thành thị (Người gác đêm): Sự thận trọng và quan sát kỹ lưỡng đang bảo vệ bạn khỏi những sơ suất không đáng có.", reversed: "Chiều Đồng quê (Trở về nhà): Sau chặng đường dài nỗ lực, đã đến lúc khép lại sự bận rộn và quay về chăm sóc chính mình.", love: "Cần sự yên tĩnh để lắng nghe trái tim, tránh suy diễn quá nhiều lúc mệt mỏi.", career: "Kiểm tra kỹ các chi tiết quan trọng và giữ kín kế hoạch cho tới khi sẵn sàng." },
+      { id: "10", num: "X", name: "La Terre et l'Air — Đất & Khí", sub: "Tứ Nguyên Tố • Nền tảng & Tầm cao", group: "time", keywords: "Đào sâu giá trị, tầm nhìn cao, bền bỉ, khoáng đạt", universe: "Sự kết hợp giữa chiều sâu của Đất và khoảng trời rộng của Khí nhắc bạn vừa giữ đôi chân vững trên mặt đất, vừa dám nâng tầm nhìn lên cao hơn.", upright: "Nguyên tố Khí (Chăn cừu trên núi cao): Tâm trí sáng suốt, nhìn bao quát toàn cảnh và tìm thấy sự tự do nhẹ nhõm.", reversed: "Nguyên tố Đất (Khai thác mỏ): Thành quả quý giá đang nằm ở chiều sâu; hãy kiên nhẫn đào sâu chuyên môn và chăm chút từng chi tiết.", love: "Vừa có sự lãng mạn bay bổng, vừa cần những hành động quan tâm thực tế.", career: "Kết hợp chiến lược tầm xa với sự chăm chỉ bền bỉ sẽ tạo bước tiến chắc chắn." },
+      { id: "11", num: "XI", name: "L'Eau et le Feu — Nước & Lửa", sub: "Tứ Nguyên Tố • Cảm xúc & Nhiệt huyết", group: "time", keywords: "Chèo lái cảm xúc, ấm áp, nhiệt tình, hòa hợp", universe: "Dòng nước êm ả trên hồ và ngọn lửa ấm buổi dã ngoại cùng hội tụ — biểu trưng cho sự cân bằng đẹp đẽ giữa trái tim mềm mại và nguồn nhiệt huyết sống động.", upright: "Nguyên tố Nước (Chèo thuyền trên hồ): Cảm xúc trôi chảy bình yên, thuận lợi cho sự chữa lành và những chuyến đi thư giãn.", reversed: "Nguyên tố Lửa (Buổi dã ngoại ấm áp): Ngọn lửa nhiệt tình và sự gắn kết bạn bè đang thắp lại động lực cho bạn.", love: "Sự dịu dàng xen lẫn ấm áp nồng nhiệt giúp tình cảm ngày càng gắn bó.", career: "Giữ tinh thần hứng khởi nhưng vẫn uyển chuyển, mềm dẻo khi xử lý tình huống." },
+      { id: "12", num: "XII", name: "La Danse — Vũ Điệu", sub: "Tứ Thú Vui • Nhịp điệu & Hân hoan", group: "leisure", keywords: "Ăn mừng, hòa nhịp, lạc quan, duyên dáng", universe: "Cuộc sống đang mời bạn bước vào một vũ điệu nhẹ nhàng hơn. Đừng quá cứng nhắc — chỉ cần thả lỏng và bắt nhịp cùng dòng chảy tốt đẹp đang tới.", upright: "Chiều Thành thị (Dạ hội): Tin vui đáng ăn mừng, sự tự tin tỏa sáng và những mối quan hệ xã giao nở rộ.", reversed: "Chiều Đồng quê (Điệu múa dân gian): Niềm vui tự nhiên, không cầu kỳ bên những người chân thật mới là điều nuôi dưỡng tâm hồn.", love: "Những buổi hẹn lãng mạn, vui vẻ và ăn ý từng nhịp cảm xúc.", career: "Phối hợp nhịp nhàng với tập thể và nhận được tín hiệu vui về kết quả." },
+      { id: "13", num: "XIII", name: "Les Achats — Trao Đổi & Lựa Chọn", sub: "Tứ Thú Vui • Tài chính & Cân nhắc", group: "leisure", keywords: "Lựa chọn khéo léo, trao đổi công bằng, tài chính", universe: "Giống như khi dạo bước qua cửa hiệu chọn món đồ thực sự vừa ý, bạn đang đứng trước những lựa chọn cần sự tinh tế giữa giá trị bền lâu và vẻ ngoài nhất thời.", upright: "Chiều Thành thị (Cửa hiệu lớn): Cơ hội mở rộng, đa dạng lựa chọn và thuận lợi cho giao dịch, mua sắm hay đàm phán.", reversed: "Chiều Đồng quê (Tiệm làng nhỏ): Ưu tiên những điều thật sự thiết yếu và quản lý chi tiêu gọn gàng, thực tế.", love: "Cho và nhận cân bằng giúp cả hai luôn cảm thấy được trân trọng.", career: "Thuận lợi cho kinh doanh, thương lượng và chọn đúng hướng đầu tư công sức." },
+      { id: "14", num: "XIV", name: "Le Plein Air — Giữa Thiên Nhiên", sub: "Tứ Thú Vui • Kiên nhẫn & Chờ thời", group: "leisure", keywords: "Kiên nhẫn, theo đuổi mục tiêu, tĩnh tâm, tự nhiên", universe: "Dù đang chủ động tiến tới mục tiêu hay thong thả buông cần bên bờ suối, thiên nhiên nhắc bạn rằng sự kiên nhẫn đúng lúc luôn mang về thành quả xứng đáng.", upright: "Chiều Thành thị (Đi săn mục tiêu): Tập trung cao độ, chủ động theo đuổi điều mình mong muốn và biết chớp thời cơ.", reversed: "Chiều Đồng quê (Câu cá bên suối): Thả lỏng và kiên nhẫn chờ đợi; điều dành cho bạn sẽ tự tìm đến khi bạn không còn nôn nóng.", love: "Cho mối quan hệ không gian tự nhiên để phát triển thay vì thúc ép.", career: "Biết khi nào nên hành động quyết đoán và khi nào nên bình tĩnh quan sát." },
+      { id: "15", num: "XV", name: "Les Beaux-Arts — Nghệ Thuật", sub: "Tứ Thú Vui • Sáng tạo & Thẩm mỹ", group: "leisure", keywords: "Sáng tạo, ghi dấu kỷ niệm, góc nhìn tinh tế, cảm hứng", universe: "Cảm hứng thẩm mỹ và sự sáng tạo đang lên rất cao. Hãy lưu giữ những khoảnh khắc đẹp và tin vào góc nhìn độc đáo của riêng bạn.", upright: "Chiều Thành thị (Nhiếp ảnh): Góc nhìn sắc nét, bắt đúng khoảnh khắc quan trọng và thể hiện dấu ấn cá nhân rõ ràng.", reversed: "Chiều Đồng quê (Vẽ tranh ngoài trời): Quay về với cảm hứng thuần khiết, làm điều bạn yêu vì niềm vui tự thân thay vì áp lực.", love: "Những kỷ niệm đẹp, sự lãng mạn tinh tế và cảm nhận sâu sắc về nhau.", career: "Rất thuận lợi cho thiết kế, viết lách, nghệ thuật và mọi công việc đòi hỏi tư duy sáng tạo." },
+      { id: "16", num: "XVI", name: "Le Printemps — Mùa Xuân", sub: "Tứ Mùa • Nảy mầm & Chăm bón", group: "seasons", keywords: "Tái sinh, nảy mầm, chăm sóc, hy vọng xanh", universe: "Mùa xuân dịu dàng đang ghé qua khu vườn của bạn. Những hạt giống bạn vừa gieo xuống đang bắt đầu bén rễ — hãy tiếp tục tưới tắm bằng sự kiên nhẫn.", upright: "Chiều Thành thị (Làm vườn công viên): Đổi mới không gian sống, chăm chút bản thân và đón nhận những khởi đầu tươi mát.", reversed: "Chiều Đồng quê (Mùa xuân nông trại): Tỉa bớt những điều cũ không còn cần thiết để dành dưỡng chất cho mầm mới lớn nhanh.", love: "Tình cảm nảy nở dịu dàng, tràn đầy hy vọng và sự tươi mới.", career: "Giai đoạn gieo hạt rất đẹp; những dự án mới khởi động có sức sống bền lâu." },
+      { id: "17", num: "XVII", name: "L'Été — Mùa Hè", sub: "Tứ Mùa • Nhộn nhịp & Tỏa sáng", group: "seasons", keywords: "Năng lượng cao, rực rỡ, nhiệt huyết, bứt phá", universe: "Ánh nắng rực rỡ nhất trong năm đang tiếp thêm sinh khí cho bạn. Đây là lúc mạnh dạn thể hiện năng lực và tận hưởng sự sôi động của cuộc sống.", upright: "Chiều Thành thị (Trường đua mùa hè): Bứt tốc ấn tượng, cạnh tranh lành mạnh và thu hút sự chú ý tích cực.", reversed: "Chiều Đồng quê (Phơi lúa dưới nắng): Công sức chăm chỉ giữa lúc bận rộn nhất đang chuẩn bị mang lại mùa vàng bội thu.", love: "Cảm xúc nồng ấm, cởi mở và đầy năng lượng vui vẻ bên nhau.", career: "Thời điểm cao điểm để hoàn thành mục tiêu quan trọng và ghi dấu thành tích." },
+      { id: "18", num: "XVIII", name: "L'Automne — Mùa Thu", sub: "Tứ Mùa • Thu hoạch & Đủ đầy", group: "seasons", keywords: "Thu hoạch, thành quả, biết ơn, tích lũy", universe: "Mùa thu mang theo sự trù phú và chín chắn. Những gì bạn bền bỉ vun trồng từ trước nay đã đến lúc gặt hái và cất giữ cẩn thận.", upright: "Chiều Thành thị (Phiên chợ mùa thu): Thành quả được công nhận, tài chính và cơ hội trao đổi rất dồi dào.", reversed: "Chiều Đồng quê (Đập lúa thu hoạch): Tự hào nhìn lại thành tựu đã làm được và biết ơn những người đã đồng hành cùng mình.", love: "Mối quan hệ chín chắn, sâu sắc và mang lại cảm giác yên tâm tròn đầy.", career: "Thu về kết quả xứng đáng với nỗ lực; thích hợp để tổng kết và tích lũy." },
+      { id: "19", num: "XIX", name: "L'Hiver — Mùa Đông", sub: "Tứ Mùa • Giữ ấm & Nghỉ ngơi", group: "seasons", keywords: "Tĩnh dưỡng, thích nghi, hơi ấm bên trong, chuẩn bị", universe: "Mùa đông không phải để vội vã, mà để giữ ấm ngọn lửa bên trong và thích nghi thật uyển chuyển. Khoảng nghỉ lúc này giúp bạn đủ sức cho mùa xuân kế tiếp.", upright: "Chiều Thành thị (Trượt băng mùa đông): Dù hoàn cảnh có chút thử thách hay lạnh giá, sự khéo léo giúp bạn vẫn giữ thăng bằng thật đẹp.", reversed: "Chiều Đồng quê (Đêm quây quần bên bếp): Ưu tiên sự nghỉ ngơi, hồi phục sức khỏe và tìm hơi ấm từ những người thân thiết.", love: "Sự ân cần, sưởi ấm cho nhau trong những ngày nhiều áp lực.", career: "Nên giữ nhịp ổn định, bảo toàn nguồn lực và âm thầm chuẩn bị cho bước tiến sau." },
+      { id: "20", num: "XX", name: "Le Jeu — Cuộc Chơi & Chiến Lược", sub: "Sự linh hoạt & Khéo léo", group: "seasons", keywords: "Chiến lược, linh hoạt, tỉnh táo, vui vẻ nhập cuộc", universe: "Mọi tình huống đều trở nên nhẹ nhàng hơn khi bạn nhìn nó bằng tinh thần linh hoạt và chiến lược sáng suốt. Hãy quan sát kỹ nước đi tiếp theo của mình.", upright: "Chiều Thành thị (Chơi bài trong phòng): Tư duy sắc bén, đọc vị tình huống nhanh và đưa ra nước đi thông minh.", reversed: "Chiều Đồng quê (Trò chơi ngoài trời): Đừng quá đặt nặng thắng thua; giữ tâm lý thoải mái lại giúp bạn xử lý chuẩn xác hơn.", love: "Giữ sự thú vị, cởi mở và tránh những trò đùa gây hiểu lầm không cần thiết.", career: "Cần sự ứng biến linh hoạt và tính toán khôn khéo trước các thay đổi mới." },
+      { id: "21", num: "XXI", name: "Le Monde en Fête — Lễ Hội Trọn Vẹn", sub: "Đỉnh cao • Viên mãn & Ăn mừng", group: "seasons", keywords: "Viên mãn, lễ hội, hoàn thành rực rỡ, chu kỳ mới", universe: "Lá bài cao nhất trong bộ 21 lá Atout của Tarot Nouveau! Một chặng đường tuyệt đẹp đang khép lại trong niềm vui trọn vẹn và sự chúc mừng rộn ràng.", upright: "Chiều Thành thị (Lễ hội hóa trang): Niềm vui bùng nổ, thành công rực rỡ và cảm giác tự hào được sẻ chia cùng mọi người.", reversed: "Chiều Đồng quê (Đoàn diễu hành hội làng): Sự hài hòa trọn vẹn bên cộng đồng và khởi đầu thật sáng cho một vòng quay mới.", love: "Hạnh phúc trọn đầy, cùng nhau đón nhận cột mốc đáng nhớ.", career: "Hoàn thành xuất sắc mục tiêu lớn và mở ra cơ hội vươn tầm rộng mở hơn." }
+    ];
+
+    /* =====================================================================
+       2. CHUYỂN 6 NGĂN TÁCH BIỆT
+    ===================================================================== */
+    const navItems = document.querySelectorAll(".nav-item");
+    const pageViews = document.querySelectorAll(".page-view");
+
+    function switchPage(targetId) {
+      pageViews.forEach(p => p.classList.toggle("active", p.id === targetId));
+      navItems.forEach(b => b.classList.toggle("active", b.dataset.target === targetId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    navItems.forEach(btn => btn.addEventListener("click", () => switchPage(btn.dataset.target)));
+
+    /* =====================================================================
+       3. TRANG CHỦ: CHỒNG BÀI THẬT GRIMAUD 1898 + 2 CAROUSEL TƯƠNG TÁC
+    ===================================================================== */
+    const stackBox = document.getElementById("homeCardStack");
+    const stackFeatureCards = ["16", "08", "15", "21"].map(id => TAROT_DECK.find(c => c.id === id));
+    stackFeatureCards.forEach((card, idx) => {
+      const div = document.createElement("div");
+      div.className = "stack-card";
+      div.setAttribute("data-pos", idx);
+      div.innerHTML = `<img class="real-tarot-img" referrerpolicy="no-referrer" src="${grimaudUrl(card.id)}" onerror="this.onerror=null; this.src='${grimaudFullUrl(card.id)}';" alt="${card.name}">`;
+      stackBox.appendChild(div);
+    });
+
+    const stackCards = Array.from(stackBox.querySelectorAll(".stack-card"));
+    let stackTopIdx = 0;
+    stackBox.addEventListener("click", () => {
+      stackTopIdx = (stackTopIdx + 1) % stackCards.length;
+      stackCards.forEach((card, i) => {
+        card.setAttribute("data-pos", (i - stackTopIdx + stackCards.length) % stackCards.length);
+      });
+      const cur = stackFeatureCards[stackTopIdx];
+      document.getElementById("stackCaption").textContent = `${cur.num}. ${cur.name} (${stackTopIdx + 1}/${stackCards.length})`;
+    });
+
+    const HOME_FEATURES = [
+      { target: "page-universe", title: "Thông Điệp Vũ Trụ", tag: "1 lá bài", desc: "Thả lỏng và bóc ngẫu nhiên 1 lá Tarot Nouveau cho hôm nay.", cardId: "06", showBack: true },
+      { target: "page-spread", title: "Trải Bài 3 Lá", tag: "Bối cảnh – Lời khuyên", desc: "Gõ câu hỏi của bạn, xào bài và lật 3 lá để nhận diễn giải.", cardId: "12" },
+      { target: "page-meanings", title: "Ý Nghĩa 22 Lá", tag: "2 chiều tranh", desc: "Tra cứu trọn bộ 22 lá Atout Grimaud 1898 Xuôi & Ngược.", cardId: "16" },
+      { target: "page-origins", title: "Nguồn Gốc Tarot", tag: "Từ thế kỷ 15", desc: "Lịch sử bài Tarot và bộ Tarot Nouveau không bản quyền 1898.", cardId: "08" },
+      { target: "page-purpose", title: "Tarot Giúp Gì", tag: "6 lợi ích", desc: "Cách dùng Tarot làm gương phản chiếu nội tâm thật lành mạnh.", cardId: "15" }
+    ];
+    let prodStart = 0;
+    const homeProductsGrid = document.getElementById("homeProductsGrid");
+
+    function renderHomeProducts() {
+      homeProductsGrid.innerHTML = "";
+      for (let i = 0; i < 3; i++) {
+        const item = HOME_FEATURES[(prodStart + i) % HOME_FEATURES.length];
+        const cardData = TAROT_DECK.find(c => c.id === item.cardId);
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.onclick = () => switchPage(item.target);
+        card.innerHTML = `
+          <div class="wavy-photo-box">
+            <div class="mini-tarot-frame">
+              ${item.showBack
+                ? `<img class="card-back-img" src="${CARD_BACK_IMAGE}" onerror="handleCardBackError(this)" alt="Lưng bài Tarot">`
+                : `<img class="real-tarot-img" referrerpolicy="no-referrer" src="${grimaudUrl(cardData.id)}" onerror="this.onerror=null; this.src='${grimaudFullUrl(cardData.id)}';" alt="${cardData.name}">`}
+            </div>
+          </div>
+          <div class="product-caption-pill">
+            <div class="product-caption-top">
+              <span>${item.title}</span>
+              <span style="color:#c77481; font-size:0.74rem;">${item.tag}</span>
+            </div>
+            <div class="product-caption-desc">${item.desc}</div>
+          </div>
+        `;
+        homeProductsGrid.appendChild(card);
+      }
+    }
+    renderHomeProducts();
+    document.getElementById("prodPrevBtn").addEventListener("click", () => { prodStart = (prodStart - 1 + HOME_FEATURES.length) % HOME_FEATURES.length; renderHomeProducts(); });
+    document.getElementById("prodNextBtn").addEventListener("click", () => { prodStart = (prodStart + 1) % HOME_FEATURES.length; renderHomeProducts(); });
+
+    const HOME_REVIEWS = [
+      { cardId: "07", title: "Gọi tên cảm xúc", text: "Hình ảnh đời sống gần gũi giúp bạn nhận ra điều mình thật sự đang băn khoăn trong lòng." },
+      { cardId: "11", title: "Cân bằng hai chiều", text: "Mỗi lá Tarot Nouveau mang hai góc nhìn Thành thị & Đồng quê giúp bạn suy xét đa chiều hơn." },
+      { cardId: "08", title: "Khoảng lặng chánh niệm", text: "Bật bản nhạc dịu trên máy đĩa than và bóc một lá bài giúp tâm trí hạ nhiệt sau ngày dài." },
+      { cardId: "15", title: "Khơi mở sáng tạo", text: "Nét vẽ Belle Époque 1898 khơi gợi trí tưởng tượng và cảm hứng viết nhật ký cá nhân." },
+      { cardId: "18", title: "Nhìn lại thành quả", text: "Giúp bạn trân trọng những bước tiến nhỏ và chuẩn bị kế hoạch tỉnh táo cho giai đoạn mới." },
+      { cardId: "21", title: "Giữ quyền tự chủ", text: "Tarot không ấn định tương lai — lá bài chỉ soi đường để chính bạn đưa ra lựa chọn tốt nhất." }
+    ];
+    let revStart = 0;
+    const homeArchGrid = document.getElementById("homeArchGrid");
+
+    function renderHomeArchCards() {
+      homeArchGrid.innerHTML = "";
+      for (let i = 0; i < 3; i++) {
+        const r = HOME_REVIEWS[(revStart + i) % HOME_REVIEWS.length];
+        const cardData = TAROT_DECK.find(c => c.id === r.cardId);
+        const col = document.createElement("div");
+        col.className = "arch-review-card";
+        col.innerHTML = `
+          <div class="arch-window" title="Bấm để phóng to lá ${cardData.name}">
+            <div class="mini-tarot-frame">
+              <img class="real-tarot-img" referrerpolicy="no-referrer" src="${grimaudUrl(cardData.id)}" onerror="this.onerror=null; this.src='${grimaudFullUrl(cardData.id)}';" alt="${cardData.name}">
+            </div>
+          </div>
+          <div class="review-note-box">
+            <div class="review-tag">${r.title}</div>
+            <div class="review-text">${r.text}</div>
+          </div>
+        `;
+        col.querySelector(".arch-window").addEventListener("click", () => openZoomCard({ ...cardData, reversed: false }));
+        homeArchGrid.appendChild(col);
+      }
+    }
+    renderHomeArchCards();
+    document.getElementById("revPrevBtn").addEventListener("click", () => { revStart = (revStart - 1 + HOME_REVIEWS.length) % HOME_REVIEWS.length; renderHomeArchCards(); });
+    document.getElementById("revNextBtn").addEventListener("click", () => { revStart = (revStart + 1) % HOME_REVIEWS.length; renderHomeArchCards(); });
+
+    /* =====================================================================
+       4. THÔNG ĐIỆP HÔM NAY + KAOMOJI (BẬT/TẮT + ĐỔI KHÔNG GIỚI HẠN)
+    ===================================================================== */
+    const DAILY_MESSAGES = [
+      { text: "Hôm nay bạn không cần phải làm hết mọi thứ thật hoàn hảo, chỉ cần dịu dàng với chính mình là đủ.", kao: "(˶ᵔ ᵕ ᵔ˶)", tag: "nhẹ nhàng" },
+      { text: "Mọi bông hoa đều nở theo mùa của riêng nó — bạn cũng đang tiến bộ theo đúng nhịp đẹp nhất.", kao: "(´｡• ᵕ •｡`)", tag: "kiên nhẫn" },
+      { text: "Hãy uống một ngụm nước mát, thả lỏng vai xuống và hít một hơi thật sâu nhé.", kao: "(づ｡◕‿‿◕｡)づ", tag: "thư giãn" },
+      { text: "Một điều nhỏ bé dễ thương đang trên đường ghé thăm ngày hôm nay của bạn đấy.", kao: "(｡•̀ᴗ-)✧", tag: "tín hiệu đẹp" },
+      { text: "Khi tâm trí dịu lại như mặt hồ tĩnh lặng, mọi câu trả lời đều tự khắc hiện rõ.", kao: "( ˘ ³˘)", tag: "bình an" },
+      { text: "Đừng quá khắt khe với những ngày bạn hơi chậm lại — nghỉ ngơi cũng là một phần của hành trình.", kao: "(っ´ω`)ﾉ(╥ω╥)", tag: "chữa lành" },
+      { text: "Trực giác của bạn hôm nay rất sáng; hãy tin vào cảm giác khiến lòng mình thấy nhẹ nhõm nhất.", kao: "(* ^ ω ^)", tag: "trực giác" },
+      { text: "Cánh cửa cũ khép lại không phải để lấy đi, mà để nhường chỗ cho điều hợp với bạn hơn bước vào.", kao: "٩(◕‿◕｡)۶", tag: "khởi đầu" },
+      { text: "Mọi công cụ bạn cần để bắt đầu điều mình thích đều đã ở sẵn trong tay bạn rồi.", kao: "(ง •̀_•́)ง", tag: "tự tin" },
+      { text: "Hãy thử mỉm cười một cái thật tươi — năng lượng tích cực đôi khi bắt đầu từ những chuyện rất nhỏ.", kao: "( ´ ▽ ` )ﾉ", tag: "niềm vui" },
+      { text: "Đừng quên tự thưởng cho mình một bài nhạc hay hoặc một món đồ uống ngon trong hôm nay nhé.", kao: "(๑˃ᴗ˂)ﻭ", tag: "tự thương" },
+      { text: "Sức mạnh thật sự nằm ở sự điềm tĩnh và tử tế ngay cả khi xung quanh hơi ồn ào.", kao: "( ˘▽˘)っ", tag: "vững vàng" },
+      { text: "Nếu hôm nay có chút bối rối, cứ tạm dừng một nhịp — câu trả lời đẹp sẽ đến đúng lúc.", kao: "(｡･ω･｡)ﾉ", tag: "thả lỏng" },
+      { text: "Bạn đã kiên cường đi qua rất nhiều ngày khó rồi, hãy tự hào về phiên bản hiện tại của mình nha.", kao: "ヽ(>∀<)ノ", tag: "tự hào" },
+      { text: "Ánh nắng luôn quay về sau cơn mưa, và lòng bạn cũng sẽ sớm nhẹ tênh trở lại thôi.", kao: "(☆▽☆)", tag: "hy vọng" },
+      { text: "Hôm nay hãy ưu tiên ở gần những điều khiến bạn cảm thấy an toàn và được là chính mình.", kao: "( ◡‿◡ )", tag: "ấm áp" },
+      { text: "Không cần so sánh hành trình của mình với ai cả — khu vườn của bạn có sắc xanh rất riêng.", kao: "(ﾉ◕ヮ◕)ﾉ", tag: "độc bản" },
+      { text: "Buông xuống một nỗi lo không thuộc về hiện tại, bạn sẽ thấy hôm nay rộng rãi hơn nhiều.", kao: "( ˙꒳˙ )", tag: "nhẹ lòng" }
+    ];
+
+    let dailyIdx = Math.floor(Math.random() * DAILY_MESSAGES.length);
+    const dailyWidget = document.getElementById("dailyWidget");
+    const toggleDailyBtn = document.getElementById("toggleDailyBtn");
+
+    function renderDailyMsg(idx) {
+      const m = DAILY_MESSAGES[idx];
+      document.getElementById("dailyText").textContent = `"${m.text}"`;
+      document.getElementById("headKaomoji").textContent = m.kao;
+      document.getElementById("dailyKaomojiSide").textContent = m.kao;
+      document.getElementById("dailyAuthor").textContent = `#${m.tag}`;
+    }
+    renderDailyMsg(dailyIdx);
+
+    document.getElementById("nextDailyBtn").addEventListener("click", () => {
+      let next;
+      do { next = Math.floor(Math.random() * DAILY_MESSAGES.length); } while (next === dailyIdx && DAILY_MESSAGES.length > 1);
+      dailyIdx = next;
+      renderDailyMsg(dailyIdx);
+    });
+
+    function toggleDailyWidget(forceState) {
+      const willHide = forceState !== undefined ? !forceState : !dailyWidget.classList.contains("hidden");
+      dailyWidget.classList.toggle("hidden", willHide);
+      toggleDailyBtn.classList.toggle("active-toggle", !willHide);
+    }
+    toggleDailyBtn.addEventListener("click", () => toggleDailyWidget());
+    document.getElementById("closeDailyBtn").addEventListener("click", () => toggleDailyWidget(false));
+
+    /* =====================================================================
+       5. MÁY ĐĨA THAN TỐI GIẢN: 1 BẢN NHẠC CHẠY LIÊN TỤC + ĐĨA XOAY + NHANH/CHẬM + DỪNG
+    ===================================================================== */
+    const musicWidget = document.getElementById("musicWidget");
+    const toggleMusicBtn = document.getElementById("toggleMusicBtn");
+    const vinylRecord = document.getElementById("vinylRecord");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const playSvg = document.getElementById("playSvg");
+    const pauseSvg = document.getElementById("pauseSvg");
+    const speedBadgeBtn = document.getElementById("speedBadgeBtn");
+    const bgMusic = document.getElementById("bgMusicPlayer");
+    const seekSlider = document.getElementById("seekSlider");
+    const progressFill = document.getElementById("progressFill");
+    const curTimeText = document.getElementById("curTimeText");
+    const durTimeText = document.getElementById("durTimeText");
+
+    document.getElementById("musicTitleDisplay").textContent = MUSIC_TITLE;
+    bgMusic.src = MUSIC_FILE;
+    bgMusic.loop = true;
+
+    // Tự động thử đuôi .mp4 / .m4a / .wav nếu không tìm thấy file .mp3 cùng tên
+    const musicBaseName = MUSIC_FILE.replace(/\.[^/.]+$/, "");
+    let musicFallbackStep = 0;
+    const musicFallbackExts = [".mp4", ".m4a", ".wav", ".ogg"];
+    bgMusic.addEventListener("error", () => {
+      if (musicFallbackStep < musicFallbackExts.length) {
+        const nextSrc = musicBaseName + musicFallbackExts[musicFallbackStep++];
+        if (nextSrc !== MUSIC_FILE) bgMusic.src = nextSrc;
+      }
+    });
+
+    const SPEED_STEPS = [0.5, 0.75, 0.85, 1.0, 1.15, 1.25, 1.5, 1.75, 2.0];
+    let speedIdx = 3; // Mặc định 1.0x
+    let isSeeking = false;
+    let userPausedManually = false;
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "00:00";
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = Math.floor(sec % 60);
+      if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function setProgressVisual(pct) {
+      const clamped = Math.max(0, Math.min(100, pct || 0));
+      seekSlider.value = clamped;
+      progressFill.style.width = `${clamped}%`;
+    }
+
+    function applyPlaybackSpeed() {
+      const rate = SPEED_STEPS[speedIdx];
+      bgMusic.playbackRate = rate;
+      speedBadgeBtn.textContent = `${Number(rate.toFixed(2))}x`.replace(/^(\d)x$/, "$1.0x");
+      vinylRecord.style.animationDuration = `${(6.5 / rate).toFixed(2)}s`;
+    }
+    applyPlaybackSpeed();
+
+    function syncPlayUI() {
+      const playing = !bgMusic.paused && !bgMusic.ended;
+      playSvg.style.display = playing ? "none" : "block";
+      pauseSvg.style.display = playing ? "block" : "none";
+      vinylRecord.classList.toggle("playing", playing);
+    }
+
+    function toggleMusicWidget(forceState) {
+      const willHide = forceState !== undefined ? !forceState : !musicWidget.classList.contains("hidden");
+      musicWidget.classList.toggle("hidden", willHide);
+      toggleMusicBtn.classList.toggle("active-toggle", !willHide);
+    }
+    toggleMusicBtn.addEventListener("click", () => toggleMusicWidget());
+    document.getElementById("closeMusicBtn").addEventListener("click", () => toggleMusicWidget(false));
+
+    function togglePlayPause() {
+      if (bgMusic.paused) {
+        userPausedManually = false;
+        bgMusic.playbackRate = SPEED_STEPS[speedIdx];
+        bgMusic.play().then(syncPlayUI).catch(() => {
+          alert(`Chưa tìm thấy file nhạc "${MUSIC_FILE}". Chị nhớ bỏ file nhạc vào cùng thư mục với index.html và sửa đúng tên ở dòng const MUSIC_FILE nhé.`);
+        });
+      } else {
+        userPausedManually = true;
+        bgMusic.pause();
+        syncPlayUI();
+      }
+    }
+
+    playPauseBtn.addEventListener("click", togglePlayPause);
+    vinylRecord.addEventListener("click", togglePlayPause);
+
+    document.getElementById("slowerBtn").addEventListener("click", () => {
+      if (speedIdx > 0) { speedIdx--; applyPlaybackSpeed(); }
+    });
+    document.getElementById("fasterBtn").addEventListener("click", () => {
+      if (speedIdx < SPEED_STEPS.length - 1) { speedIdx++; applyPlaybackSpeed(); }
+    });
+    speedBadgeBtn.addEventListener("click", () => {
+      speedIdx = 3; // Về lại 1.0x
+      applyPlaybackSpeed();
+    });
+
+    bgMusic.addEventListener("play", syncPlayUI);
+    bgMusic.addEventListener("pause", syncPlayUI);
+    bgMusic.addEventListener("loadedmetadata", () => {
+      durTimeText.textContent = formatTime(bgMusic.duration);
+      applyPlaybackSpeed();
+    });
+    bgMusic.addEventListener("timeupdate", () => {
+      if (isSeeking || !bgMusic.duration) return;
+      curTimeText.textContent = formatTime(bgMusic.currentTime);
+      durTimeText.textContent = formatTime(bgMusic.duration);
+      setProgressVisual((bgMusic.currentTime / bgMusic.duration) * 100);
+    });
+
+    seekSlider.addEventListener("input", () => {
+      isSeeking = true;
+      setProgressVisual(Number(seekSlider.value));
+      if (bgMusic.duration) curTimeText.textContent = formatTime((seekSlider.value / 100) * bgMusic.duration);
+    });
+    seekSlider.addEventListener("change", () => {
+      if (bgMusic.duration) bgMusic.currentTime = (seekSlider.value / 100) * bgMusic.duration;
+      isSeeking = false;
+    });
+
+    // Tự động phát liên tục ngay khi mở web (hoặc ngay cú chạm đầu tiên nếu trình duyệt chặn autoplay)
+    bgMusic.play().then(syncPlayUI).catch(() => {
+      const startOnFirstTouch = () => {
+        if (!userPausedManually && bgMusic.paused) {
+          bgMusic.playbackRate = SPEED_STEPS[speedIdx];
+          bgMusic.play().then(syncPlayUI).catch(() => {});
+        }
+        document.removeEventListener("pointerdown", startOnFirstTouch);
+      };
+      document.addEventListener("pointerdown", startOnFirstTouch);
+    });
+
+    /* =====================================================================
+       6. MODAL PHÓNG TO & TẠO THẺ BÀI 3D TAROT NOUVEAU 1898
+    ===================================================================== */
+    let zoomedCardId = "Excuse";
+    function openZoomCard(card) {
+      zoomedCardId = card.id;
+      const frame = document.getElementById("zoomFrame");
+      frame.className = `zoom-frame ${card.reversed ? "is-reversed" : ""}`;
+      frame.innerHTML = `<img class="real-tarot-img" referrerpolicy="no-referrer" src="${grimaudUrl(card.id)}" onerror="this.onerror=null; this.src='${grimaudFullUrl(card.id)}';" alt="${card.name}">`;
+      document.getElementById("zoomCaption").textContent = `${card.num}. ${card.name}`;
+      document.getElementById("zoomSub").textContent = `${card.reversed ? "Chiều Đồng quê (Bài Ngược)" : "Chiều Thành thị (Bài Xuôi)"} • ${card.keywords}`;
+      document.getElementById("zoomModal").classList.add("open");
+    }
+
+    document.getElementById("zoomGoMeaningBtn").addEventListener("click", () => {
+      document.getElementById("zoomModal").classList.remove("open");
+      selectedMeaningId = zoomedCardId;
+      meaningPreviewReversed = false;
+      meaningFilter = "all";
+      meaningSearchEl.value = "";
+      document.querySelectorAll("[data-mfilter]").forEach(b => b.classList.toggle("active-filter", b.dataset.mfilter === "all"));
+      renderMeaningsPage();
+      switchPage("page-meanings");
+    });
+
+    function drawTarotCards(count) {
+      const pool = [...TAROT_DECK];
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        const idx = Math.floor(Math.random() * pool.length);
+        const c = pool.splice(idx, 1)[0];
+        out.push({ ...c, reversed: Math.random() < 0.3 });
+      }
+      return out;
+    }
+
+    function createTarotCardEl(card, backLabel, isSpread = false) {
+      const el = document.createElement("div");
+      el.className = `tarot-card ${isSpread ? "spread-size" : ""} ${card.reversed ? "is-reversed" : ""}`;
+      el.innerHTML = `
+        <div class="card-inner">
+          <div class="card-face card-back">
+            <img class="card-back-img" src="${CARD_BACK_IMAGE}" onerror="handleCardBackError(this)" alt="Lưng bài Tarot">
+            <span class="card-back-badge">${backLabel}</span>
+          </div>
+          <div class="card-face card-front">
+            <img class="real-tarot-img" referrerpolicy="no-referrer" src="${grimaudUrl(card.id)}" onerror="this.onerror=null; this.src='${grimaudFullUrl(card.id)}';" alt="${card.name}">
+            <div class="card-front-cap">${card.num}. ${card.name.split(" — ")[1] || card.name}</div>
+          </div>
+        </div>
+      `;
+      return el;
+    }
+
+    /* =====================================================================
+       7. TRANG 2: THÔNG ĐIỆP VŨ TRỤ
+    ===================================================================== */
+    const universeDeckEl = document.getElementById("universeDeck");
+    const universeReadingBox = document.getElementById("universeReadingBox");
+    let universePicked = false;
+
+    function initUniversePage() {
+      universeDeckEl.innerHTML = "";
+      universePicked = false;
+      universeReadingBox.innerHTML = `
+        <div class="empty-state">
+          <div class="universe-gif-wrap">
+            <img class="universe-gif" src="${UNIVERSE_GIF}" onerror="handleGifError(this)" alt="Universe GIF">
+          </div>
+          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.12rem;">
+            Hãy thả lỏng suy nghĩ và chạm vào 1 lá bài ở bên trái để đón nhận tín hiệu ngẫu nhiên dành cho bạn hôm nay.
+          </p>
+        </div>
+      `;
+
+      drawTarotCards(4).forEach((card, i) => {
+        const el = createTarotCardEl(card, `Lá ${i + 1}`, false);
+        el.addEventListener("click", () => {
+          if (el.classList.contains("flipped")) { openZoomCard(card); return; }
+          if (universePicked) return;
+          universePicked = true;
+          el.classList.add("flipped");
+          Array.from(universeDeckEl.children).forEach(c => { if (c !== el) c.style.opacity = "0.35"; });
+
+          setTimeout(() => {
+            universeReadingBox.innerHTML = `
+              <div class="uni-reveal-head">
+                <div class="uni-thumb ${card.reversed ? "is-reversed" : ""}" id="uniThumbClick" title="Bấm để phóng to">
+                  <img class="real-tarot-img" referrerpolicy="no-referrer" src="${grimaudUrl(card.id)}" onerror="this.onerror=null; this.src='${grimaudFullUrl(card.id)}';" alt="${card.name}">
+                </div>
+                <div>
+                  <div style="font-size:0.74rem; color:#c77481; font-weight:700;">
+                    ${card.reversed ? "Bài Ngược (Đồng quê — Hướng nội)" : "Bài Xuôi (Thành thị — Chủ động)"}
+                  </div>
+                  <h3 style="font-family:'Pattaya',cursive; color:var(--matcha-deep); font-size:1.5rem; margin:2px 0 5px;">
+                    ${card.num}. ${card.name}
+                  </h3>
+                  <div style="font-size:0.84rem; color:var(--ink-muted);">
+                    <b>Từ khóa:</b> ${card.keywords}
+                  </div>
+                </div>
+              </div>
+              <p style="font-size:0.93rem; line-height:1.7;">
+                ${card.universe}<br><br>
+                <b>Góc nhìn hôm nay:</b> ${card.reversed ? card.reversed : card.upright}
+              </p>
+            `;
+            document.getElementById("uniThumbClick").addEventListener("click", () => openZoomCard(card));
+          }, 300);
+        });
+        universeDeckEl.appendChild(el);
+      });
+    }
+    initUniversePage();
+    document.getElementById("shuffleUniverseBtn").addEventListener("click", initUniversePage);
+
+    /* =====================================================================
+       8. TRANG 3: TRẢI BÀI 3 LÁ (KÈM GIF RÁI CÁ UỐNG SỮA DÂU)
+    ===================================================================== */
+    const spreadQuestionEl = document.getElementById("spreadQuestion");
+    const startSpreadBtn = document.getElementById("startSpreadBtn");
+    const resetSpreadBtn = document.getElementById("resetSpreadBtn");
+    const spreadDeckEl = document.getElementById("spreadDeck");
+    const spreadReadingContent = document.getElementById("spreadReadingContent");
+    const spreadChatBox = document.getElementById("spreadChatBox");
+    const spreadChatLog = document.getElementById("spreadChatLog");
+
+    let currentSpread = [];
+    let flippedCount = 0;
+    let activeQuestion = "";
+
+    function renderSpreadEmpty(text) {
+      spreadReadingContent.innerHTML = `
+        <div class="empty-state">
+          <div class="universe-gif-wrap">
+            <img class="spread-gif" src="${SPREAD_GIF}" onerror="handleSpreadGifError(this)" alt="Spread GIF">
+          </div>
+          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.12rem;">
+            ${text}
+          </p>
+        </div>
+      `;
+    }
+    renderSpreadEmpty("Lật đủ 3 lá bài bên trái để xem phần diễn giải chi tiết cho câu hỏi của bạn.");
+
+    function fillQuestion(txt) {
+      spreadQuestionEl.value = txt;
+      spreadQuestionEl.focus();
+    }
+
+    startSpreadBtn.addEventListener("click", () => {
+      const q = spreadQuestionEl.value.trim();
+      if (!q) { alert("Bạn hãy viết câu hỏi trước khi xào bài nhé."); spreadQuestionEl.focus(); return; }
+
+      activeQuestion = q;
+      currentSpread = drawTarotCards(3);
+      flippedCount = 0;
+
+      spreadDeckEl.innerHTML = "";
+      spreadChatBox.style.display = "none";
+      spreadChatLog.innerHTML = "";
+      startSpreadBtn.disabled = true;
+      resetSpreadBtn.style.display = "inline-flex";
+
+      renderSpreadEmpty("Chạm lần lượt vào cả 3 lá bài bên trái để lật mở trải bài của bạn.");
+
+      const slotNames = ["01. Bối Cảnh", "02. Hiện Tại", "03. Lời Khuyên"];
+      currentSpread.forEach((card, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "slot-wrap";
+        wrap.innerHTML = `<div class="slot-label">${slotNames[idx]}</div>`;
+
+        const cardEl = createTarotCardEl(card, `Lá ${idx + 1}`, true);
+        cardEl.addEventListener("click", () => {
+          if (cardEl.classList.contains("flipped")) { openZoomCard(card); return; }
+          cardEl.classList.add("flipped");
+          flippedCount++;
+          if (flippedCount === 3) showSpreadReading(activeQuestion, currentSpread);
+        });
+
+        wrap.appendChild(cardEl);
+        spreadDeckEl.appendChild(wrap);
+      });
+    });
+
+    resetSpreadBtn.addEventListener("click", () => {
+      spreadQuestionEl.value = "";
+      startSpreadBtn.disabled = false;
+      resetSpreadBtn.style.display = "none";
+      spreadChatBox.style.display = "none";
+      currentSpread = [];
+      spreadDeckEl.innerHTML = `
+        <div class="empty-state" style="border:1.5px dashed #cad7b4; border-radius:16px; width:100%;">
+          <p style="font-size:0.86rem;">Nhập câu hỏi phía trên rồi bấm <b>Xào Bài & Rút 3 Lá</b> để bắt đầu nhé.</p>
+        </div>
+      `;
+      renderSpreadEmpty("Lật đủ 3 lá bài bên trái để xem phần diễn giải chi tiết cho câu hỏi của bạn.");
+    });
+
+    function showSpreadReading(question, cards) {
+      const lower = question.toLowerCase();
+      const topic = /(yêu|tình|người ấy|crush|ny|vợ|chồng)/.test(lower) ? "love"
+                  : /(việc|làm|học|thi|tiền|tài chính|sự nghiệp)/.test(lower) ? "career" : "general";
+
+      const pick = c => `${c.reversed ? c.reversed : c.upright} ${topic === "love" ? c.love : topic === "career" ? c.career : c.universe}`;
+      const revCount = cards.filter(c => c.reversed).length;
+      const summary = revCount >= 2
+        ? "Trải bài nghiêng về chiều Đồng quê (hướng nội), nhắc bạn nên đi chậm lại một nhịp, giữ sự bình tâm và chăm chút nền tảng bên trong trước."
+        : "Trải bài nghiêng về chiều Thành thị (chủ động), ủng hộ bạn tự tin giao tiếp, hành động rõ ràng và đón nhận cơ hội mới.";
+
+      spreadReadingContent.innerHTML = `
+        <p style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:12px;"><b>Câu hỏi:</b> "${question}"</p>
+        <p style="font-size:0.92rem; line-height:1.65; margin-bottom:12px;">
+          <b style="color:var(--matcha-deep);">01. Bối cảnh — ${cards[0].num}. ${cards[0].name} (${cards[0].reversed ? "Ngược" : "Xuôi"}):</b><br>
+          ${pick(cards[0])}
+        </p>
+        <p style="font-size:0.92rem; line-height:1.65; margin-bottom:12px;">
+          <b style="color:var(--matcha-deep);">02. Hiện tại — ${cards[1].num}. ${cards[1].name} (${cards[1].reversed ? "Ngược" : "Xuôi"}):</b><br>
+          ${pick(cards[1])}
+        </p>
+        <p style="font-size:0.92rem; line-height:1.65; margin-bottom:12px;">
+          <b style="color:var(--matcha-deep);">03. Lời khuyên — ${cards[2].num}. ${cards[2].name} (${cards[2].reversed ? "Ngược" : "Xuôi"}):</b><br>
+          ${pick(cards[2])}
+        </p>
+        <p style="font-size:0.92rem; line-height:1.65; padding-top:10px; border-top:1.5px dashed #e6d5d8;">
+          <b style="color:#c77481;">Tổng kết:</b> ${summary} Từ khóa trọng tâm dành cho bạn là <i>"${cards[2].keywords}"</i>.
+        </p>
+      `;
+      spreadChatBox.style.display = "block";
+    }
+
+    const followUpInput = document.getElementById("followUpInput");
+    function handleFollowUp() {
+      const msg = followUpInput.value.trim();
+      if (!msg || currentSpread.length < 3) return;
+      followUpInput.value = "";
+
+      const uDiv = document.createElement("div");
+      uDiv.className = "bubble user";
+      uDiv.textContent = msg;
+      spreadChatLog.appendChild(uDiv);
+
+      const c2 = currentSpread[1], c3 = currentSpread[2];
+      const lower = msg.toLowerCase();
+      let ans = `Kết hợp giữa ${c2.name} và ${c3.name}, điều quan trọng nhất là giữ sự cân bằng và tin vào cảm nhận của bạn. ${c3.universe}`;
+      if (/(khi nào|bao lâu|thời gian|tuần|tháng)/.test(lower)) {
+        ans = `Theo nhịp điệu của lá ${c3.name}, chuyển biến rõ nhất thường đến trong khoảng 2–6 tuần tới khi bạn bắt đầu áp dụng tinh thần "${c3.keywords}".`;
+      } else if (/(nên làm gì|làm sao|cách)/.test(lower)) {
+        ans = `Từ lá lời khuyên ${c3.name}: ${c3.reversed ? c3.reversed : c3.upright} Bạn có thể bắt đầu từ một bước nhỏ thật đều đặn ngay tuần này.`;
+      }
+
+      setTimeout(() => {
+        const rDiv = document.createElement("div");
+        rDiv.className = "bubble reply";
+        rDiv.textContent = ans;
+        spreadChatLog.appendChild(rDiv);
+      }, 280);
+    }
+    document.getElementById("sendFollowUpBtn").addEventListener("click", handleFollowUp);
+    followUpInput.addEventListener("keydown", e => { if (e.key === "Enter") handleFollowUp(); });
+
+    /* =====================================================================
+       9. TRANG 4: Ý NGHĨA 22 LÁ TAROT NOUVEAU 1898
+    ===================================================================== */
+    const meaningsGridEl = document.getElementById("meaningsGrid");
+    const meaningDetailPanel = document.getElementById("meaningDetailPanel");
+    const meaningSearchEl = document.getElementById("meaningSearchInput");
+
+    let meaningFilter = "all";
+    let selectedMeaningId = "Excuse";
+    let meaningPreviewReversed = false;
+
+    function getFilteredMeaningCards() {
+      const q = meaningSearchEl.value.trim().toLowerCase();
+      return TAROT_DECK.filter(c => {
+        if (meaningFilter !== "all" && c.group !== meaningFilter) return false;
+        if (!q) return true;
+        return (
+          c.name.toLowerCase().includes(q) ||
+          c.num.toLowerCase().includes(q) ||
+          c.sub.toLowerCase().includes(q) ||
+          c.keywords.toLowerCase().includes(q) ||
+          c.universe.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderMeaningDetail() {
+      const idx = TAROT_DECK.findIndex(c => c.id === selectedMeaningId);
+      const card = TAROT_DECK[idx >= 0 ? idx : 0];
+      const prevCard = TAROT_DECK[(idx - 1 + TAROT_DECK.length) % TAROT_DECK.length];
+      const nextCard = TAROT_DECK[(idx + 1) % TAROT_DECK.length];
+
+      meaningDetailPanel.innerHTML = `
+        <div class="meaning-detail-top">
+          <div class="meaning-detail-card ${meaningPreviewReversed ? "is-reversed" : ""}" id="meaningDetailZoom" title="Bấm để phóng to">
+            <img class="real-tarot-img" referrerpolicy="no-referrer" src="${grimaudUrl(card.id)}" onerror="this.onerror=null; this.src='${grimaudFullUrl(card.id)}';" alt="${card.name}">
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:0.74rem; color:#c77481; font-weight:700;">${card.sub}</div>
+            <h3 style="font-family:'Pattaya',cursive; font-size:1.48rem; color:var(--matcha-deep); margin:2px 0 6px;">
+              ${card.num}. ${card.name}
+            </h3>
+            <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:10px;">
+              <b>Từ khóa:</b> ${card.keywords}
+            </p>
+            <button class="pill-cream" id="flipMeaningPreviewBtn" style="font-size:0.74rem; padding:5px 12px;">
+              ${meaningPreviewReversed ? "Đang xem: Ngược — Đồng quê (Xoay lại)" : "Đang xem: Xuôi — Thành thị (Xoay 180°)"}
+            </button>
+          </div>
+        </div>
+
+        <div class="meaning-block"><b>Chiều Xuôi (Thành thị — Chủ động)</b>${card.upright}</div>
+        <div class="meaning-block"><b>Chiều Ngược (Đồng quê — Tĩnh lặng)</b>${card.reversed}</div>
+        <div class="meaning-block"><b>Thông điệp tổng quan</b>${card.universe}</div>
+        <div class="meaning-block"><b>Trong tình cảm</b>${card.love}</div>
+        <div class="meaning-block"><b>Trong công việc & học tập</b>${card.career}</div>
+
+        <div class="meaning-nav-row">
+          <button class="pill-cream" id="prevMeaningBtn" style="padding:5px 12px;">← ${prevCard.num}. ${prevCard.name.split(" — ")[1] || prevCard.name}</button>
+          <button class="pill-cream" id="nextMeaningBtn" style="padding:5px 12px;">${nextCard.num}. ${nextCard.name.split(" — ")[1] || nextCard.name} →</button>
+        </div>
+      `;
+
+      document.getElementById("meaningDetailZoom").addEventListener("click", () => openZoomCard({ ...card, reversed: meaningPreviewReversed }));
+      document.getElementById("flipMeaningPreviewBtn").addEventListener("click", () => { meaningPreviewReversed = !meaningPreviewReversed; renderMeaningDetail(); });
+      document.getElementById("prevMeaningBtn").addEventListener("click", () => { selectedMeaningId = prevCard.id; meaningPreviewReversed = false; renderMeaningsPage(); });
+      document.getElementById("nextMeaningBtn").addEventListener("click", () => { selectedMeaningId = nextCard.id; meaningPreviewReversed = false; renderMeaningsPage(); });
+    }
+
+    function renderMeaningsPage() {
+      const list = getFilteredMeaningCards();
+      meaningsGridEl.innerHTML = "";
+      if (!list.length) {
+        meaningsGridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Không tìm thấy lá bài nào khớp với từ khóa này.</div>`;
+      } else {
+        if (!list.some(c => c.id === selectedMeaningId)) selectedMeaningId = list[0].id;
+        list.forEach(card => {
+          const btn = document.createElement("button");
+          btn.className = `meaning-thumb-btn ${card.id === selectedMeaningId ? "selected" : ""}`;
+          btn.innerHTML = `
+            <div class="meaning-thumb-art">
+              <img class="real-tarot-img" referrerpolicy="no-referrer" src="${grimaudUrl(card.id)}" onerror="this.onerror=null; this.src='${grimaudFullUrl(card.id)}';" alt="${card.name}" loading="lazy">
+            </div>
+            <div class="meaning-thumb-title">${card.num}. ${card.name.split(" — ")[1] || card.name}</div>
+          `;
+          btn.addEventListener("click", () => {
+            selectedMeaningId = card.id;
+            meaningPreviewReversed = false;
+            renderMeaningsPage();
+            if (window.innerWidth <= 860) meaningDetailPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          meaningsGridEl.appendChild(btn);
+        });
+      }
+      renderMeaningDetail();
+    }
+
+    meaningSearchEl.addEventListener("input", renderMeaningsPage);
+    document.querySelectorAll("[data-mfilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        meaningFilter = btn.dataset.mfilter;
+        document.querySelectorAll("[data-mfilter]").forEach(b => b.classList.toggle("active-filter", b === btn));
+        renderMeaningsPage();
+      });
+    });
+    renderMeaningsPage();
+
+    /* =====================================================================
+       10. TRANG 5: ACCORDION HỎI ĐÁP NGUỒN GỐC
+    ===================================================================== */
+    document.querySelectorAll("#originsFaqList .faq-btn").forEach(btn => {
+      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+    });
+  </script>
+</body>
+</html>
